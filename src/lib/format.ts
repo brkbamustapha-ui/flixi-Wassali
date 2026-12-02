@@ -80,3 +80,7 @@ export const hoursUntil = (d?: string | null, t?: string | null) => (d && t ? (d
 
 /** Frais d'annulation (le client annule, le transporteur choisit de les appliquer) : 5 % du prix sous 10 000 DA, 1 000 DA fixes à partir de 10 000 DA. Versés au transporteur. */
 export const cancelFee = (price: number) => (price < 10000 ? Math.round(price * 0.05) : 1000);
+
+/** Volume en m³ à partir de longueur × largeur × hauteur (cm), ou null si une dimension manque. */
+export const volumeM3 = (l?: number | null, w?: number | null, h?: number | null) => (l && w && h ? (l * w * h) / 1_000_000 : null);
+export const fmtVolume = (v: number | null) => (v == null ? null : `${v < 0.1 ? v.toFixed(3) : v.toFixed(2)} m³`.replace(".", ","));

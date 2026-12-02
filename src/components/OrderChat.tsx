@@ -8,7 +8,7 @@ type Msg = { id: string; body: string; created_at: string; mine: boolean; read: 
 const GAP_MS = 5 * 60 * 1000;
 
 /** Fil de discussion façon Messenger : bulles arrondies regroupées, accusé « Vu », envoi rapide 👍. */
-export function ChatThread({ sb, orderId, open, other, className = "" }: { sb: SupabaseClient; orderId: string; open: boolean; other: string; className?: string }) {
+export function ChatThread({ sb, orderId, bidId, open, other, className = "", emptyText }: { sb: SupabaseClient; orderId: string; bidId?: string; open: boolean; other: string; className?: string; emptyText?: string }) {
   const { t, dateTime } = useI18n();
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [text, setText] = useState("");
@@ -18,16 +18,16 @@ export function ChatThread({ sb, orderId, open, other, className = "" }: { sb: S
   const lastCount = useRef(-1);
 
   const load = useCallback(async () => {
-    const { data } = await sb.rpc("flixi_order_messages", { p_order: orderId });
+    const { data } = bidId ? await sb.rpc("flixi_bid_messages", { p_bid: bidId }) : await sb.rpc("flixi_order_messages", { p_order: orderId });
     const list = (data as Msg[]) ?? [];
     setMsgs(list);
-    if (list.some((m) => !m.mine && !m.read)) { sb.rpc("flixi_mark_messages_read", { p_order: orderId }); window.dispatchEvent(new Event("flixi:chat-read")); }
+    if (list.some((m) => !m.mine && !m.read)) { if (bidId) sb.rpc("flixi_bid_mark_read", { p_bid: bidId }); else sb.rpc("flixi_mark_messages_read", { p_order: orderId }); window.dispatchEvent(new Event("flixi:chat-read")); }
     if (list.length !== lastCount.current) {
       const first = lastCount.current === -1;
       lastCount.current = list.length;
       setTimeout(() => box.current?.scrollTo({ top: 999999, behavior: first ? "auto" : "smooth" }), 40);
     }
-  }, [sb, orderId]);
+  }, [sb, orderId, bidId]);
   useEffect(() => {
     load();
     const i = setInterval(load, 3000);
@@ -41,7 +41,7 @@ export function ChatThread({ sb, orderId, open, other, className = "" }: { sb: S
     // affichage immédiat (comme Messenger), confirmé au prochain rafraîchissement
     setMsgs((m) => [...m, { id: `tmp-${Date.now()}`, body: body.trim(), created_at: new Date().toISOString(), mine: true, read: false }]);
     setTimeout(() => box.current?.scrollTo({ top: 999999, behavior: "smooth" }), 40);
-    const { error } = await sb.rpc("flixi_send_message", { p_order: orderId, p_body: body });
+    const { error } = bidId ? await sb.rpc("flixi_bid_send", { p_bid: bidId, p_body: body }) : await sb.rpc("flixi_send_message", { p_order: orderId, p_body: body });
     setBusy(false);
     if (error) setErr(t(error.message));
     load();
@@ -52,7 +52,7 @@ export function ChatThread({ sb, orderId, open, other, className = "" }: { sb: S
   return (
     <div className={`flex min-h-0 flex-col ${className}`}>
       <div ref={box} className="flex-1 space-y-0.5 overflow-y-auto overscroll-contain bg-white px-3 py-3" style={{ touchAction: "pan-y" }}>
-        {msgs.length === 0 && <p className="py-10 text-center text-sm text-slate-400">{t("Aucun message. Écrivez pour organiser le chargement.")}</p>}
+        {msgs.length === 0 && <p className="py-10 text-center text-sm text-slate-400">{emptyText ?? t("Aucun message. Écrivez pour organiser le chargement.")}</p>}
         <AnimatePresence initial={false}>
           {msgs.map((m, i) => {
             const prev = msgs[i - 1], next = msgs[i + 1];

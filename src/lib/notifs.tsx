@@ -30,6 +30,7 @@ export function useNotifText(role: "client" | "driver") {
       case "done_reminder": return t("Rappel : la course {r} n'est pas terminée. Confirmez la fin de la course pour la finaliser.", { r: n.params.ref ?? r });
       case "cancelled": return t("Course annulée par {who} ({r})", { who: n.params.by === "driver" ? t("le transporteur") : t("le client"), r });
       case "warning": return t("Avertissement {n}/2 : au bout de 2 avertissements votre compte est banni.", { n: n.params.count ?? 1 });
+      case "bid_message": return t("Nouveau message sur l'offre {r} : {m}", { r: n.params.ref ?? "", m: n.params.text ?? "" });
       case "message": return t("Nouveau message ({r}) : {m}", { r: n.params.ref ?? "", m: n.params.text ?? "" });
       case "in_transit": return t("Votre marchandise est en route ({r})", { r });
       case "done_wait": return t("{who} a confirmé la fin de la course {r} : confirmez à votre tour.", { who: n.params.by === "driver" ? t("Le transporteur") : t("Le client"), r });
@@ -41,7 +42,8 @@ export function useNotifText(role: "client" | "driver") {
     }
   }, [t, w]);
   const href = useCallback((n: Notif): string | undefined => {
-    if (n.kind === "order_on_trip" || n.kind === "new_order_nearby") return "/driver/requests";
+    if (n.kind === "order_on_trip" || n.kind === "new_order_nearby") return n.params.order ? `/driver/requests/${n.params.order}` : "/driver/requests";
+    if (n.kind === "bid_message") return n.params.order ? (role === "driver" ? `/driver/requests/${n.params.order}` : `/client/orders/${n.params.order}`) : undefined;
     const o = n.params.order;
     if (o) return `/${role}/orders/${o}`;
     if (n.kind === "new_trip_bid") return "/driver/trips";

@@ -157,3 +157,7 @@ alter policy trips_update_own on public.flixi_trips using (driver_id = auth.uid(
 -- départ du client + véhicule de LA MÊME nature (flixi_vehicle_kind : moto, camionnette, fourgon, camion léger, camion 10 t, plateau, frigo, semi, porte-char,
 -- dépannage…) si le client en a demandé un. Plus de repli sur la wilaya de résidence, plus de notification via l'annonce de trajet.
 -- RPC : flixi_set_notify_orders(bool).
+
+-- Pre-match price chat: table flixi_bid_messages (RLS on, no direct grants) + RPCs
+-- flixi_bid_messages(uuid), flixi_bid_send(uuid,text), flixi_bid_mark_read(uuid), flixi_bid_unread().
+-- Applied directly on the project; notifies the counterparty with kind 'bid_message'.
