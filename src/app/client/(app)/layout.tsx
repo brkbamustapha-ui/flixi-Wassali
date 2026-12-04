@@ -1,7 +1,8 @@
 import { AppGuard } from "@/components/Session";
 
 const nav = [
-  { href: "/client", label: "Commandes", icon: "📦" },
+  { href: "/client", label: "Accueil", icon: "📦" },
+  { href: "/client/orders", label: "Commandes", icon: "📦" },
   { href: "/client/new", label: "Nouvelle", icon: "➕" },
   { href: "/client/trips", label: "Transporteurs", icon: "🚚" },
   { href: "/client/history", label: "Historique", icon: "🕘" },
