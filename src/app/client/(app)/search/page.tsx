@@ -15,22 +15,22 @@ export default function ClientSearch() {
   const { sb } = useSession();
   const { t, w, date } = useI18n();
   const [trips, setTrips] = useState<PublicTrip[] | null>(null);
-  const [q, setQ] = useState<{ from: string; to: string; vehicle: string } | null>(null);
+  const [q, setQ] = useState<{ from: string; to: string; vehicle: string; fromCom: string; toCom: string } | null>(null);
 
-  useEffect(() => { const p = new URLSearchParams(location.search); setQ({ from: p.get("from") ?? "", to: p.get("to") ?? "", vehicle: p.get("vehicle") ?? "" }); }, []);
+  useEffect(() => { const p = new URLSearchParams(location.search); setQ({ from: p.get("from") ?? "", to: p.get("to") ?? "", vehicle: p.get("vehicle") ?? "", fromCom: p.get("fromCom") ?? "", toCom: p.get("toCom") ?? "" }); }, []);
   const load = useCallback(async () => { const { data } = await sb.rpc("flixi_available_trips"); setTrips((data as PublicTrip[]) ?? []); }, [sb]);
   useEffect(() => { load(); }, [load]);
   useAutoRefresh(load, 8000);
 
   if (!q || !trips) return <Spinner />;
   const list = trips.filter((x) => !x.is_mine && x.phase === "bidding" && tripServes(x, q.from, q.to) && vehicleOk(x.vehicle_type, q.vehicle || undefined));
-  const qs = `from=${encodeURIComponent(q.from)}&to=${encodeURIComponent(q.to)}${q.vehicle ? `&vehicle=${encodeURIComponent(q.vehicle)}` : ""}`;
+  const qs = `from=${encodeURIComponent(q.from)}&to=${encodeURIComponent(q.to)}${q.vehicle ? `&vehicle=${encodeURIComponent(q.vehicle)}` : ""}${q.fromCom ? `&fromCom=${encodeURIComponent(q.fromCom)}` : ""}${q.toCom ? `&toCom=${encodeURIComponent(q.toCom)}` : ""}`;
 
   return (
     <div className="mx-auto max-w-2xl space-y-4">
       <Link href="/client" className="inline-flex items-center gap-1 text-sm font-bold text-slate-600">← {t("Modifier la recherche")}</Link>
       <div className="card space-y-1 p-4">
-        <p className="text-xl font-extrabold">{w(q.from)} <span className="grad-text inline-block rtl:rotate-180">→</span> {w(q.to)}</p>
+        <p className="text-xl font-extrabold">{w(q.from)}{q.fromCom ? <span className="text-sm font-semibold text-slate-500"> ({q.fromCom})</span> : null} <span className="grad-text inline-block rtl:rotate-180">→</span> {w(q.to)}{q.toCom ? <span className="text-sm font-semibold text-slate-500"> ({q.toCom})</span> : null}</p>
         <p className="text-sm font-semibold text-slate-500">🚚 {q.vehicle ? t(q.vehicle) : t("Tout type de véhicule")}</p>
       </div>
 
