@@ -1,6 +1,11 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { Logo } from "@/components/Logo";
+import { Field } from "@/components/ui";
+import CommunePicker from "@/components/CommunePicker";
+import { WILAYAS, findWilaya } from "@/lib/wilayas";
 import { useSession } from "@/components/Session";
 import { Alert, Empty, Spinner } from "@/components/ui";
 import { ORDER_STATUS, da, commissionFor } from "@/lib/format";
@@ -21,6 +26,20 @@ export default function DriverHome() {
   const [unpaid, setUnpaid] = useState(0);
   const [net, setNet] = useState(0);
   const [err, setErr] = useState("");
+  const router = useRouter();
+  const [sFrom, setSFrom] = useState("");
+  const [sTo, setSTo] = useState("");
+  const [sFromCom, setSFromCom] = useState("");
+  const [sToCom, setSToCom] = useState("");
+  const [sErr, setSErr] = useState("");
+  function search(e: React.FormEvent) {
+    e.preventDefault();
+    if (!sFrom || !sTo) { setSErr(t("Choisissez la wilaya de départ et la wilaya d'arrivée.")); return; }
+    const q = new URLSearchParams({ from: sFrom, to: sTo });
+    if (sFromCom) q.set("fromCom", sFromCom);
+    if (sToCom) q.set("toCom", sToCom);
+    router.push(`/driver/search?${q.toString()}`);
+  }
 
   const load = useCallback(async () => {
     const { data: o } = await sb.from("flixi_orders").select(ORDER_COLS).eq("driver_id", profile.id).order("created_at", { ascending: false });
@@ -56,18 +75,32 @@ export default function DriverHome() {
 
   return (
     <div className="space-y-6">
+      <div className="flex justify-center pt-2"><Logo size={56} /></div>
       {driver.approval === "pending" && <Alert kind="info">⏳ {t("Votre dossier est en cours de vérification par l'équipe Flixi Wassali. Vous pourrez proposer des prix dès son approbation.")}</Alert>}
       {driver.approval === "rejected" && <Alert>{t("Votre dossier a été refusé")}{driver.admin_note ? ` : ${driver.admin_note}` : "."} {t("Contactez le support.")}</Alert>}
-      {driver.approval === "approved" && (
-        <div className="rounded-3xl bg-gradient-to-r from-violet-700 to-fuchsia-500 p-6 text-white shadow-lg sm:p-8">
-          <p className="text-sm font-bold opacity-90">{t("Bonjour {name}", { name: profile.first_name })} 👋</p>
-          <h1 className="mt-1 text-2xl font-extrabold sm:text-3xl">{t("Des marchandises attendent un transporteur.")}</h1>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <Link href="/driver/requests" className="btn bg-white text-violet-700 shadow">📦 {t("Voir les demandes")}</Link>
-            <Link href="/driver/trips" className="btn bg-white/20 text-white">🗓 {t("Annoncer un trajet")}</Link>
+      <form onSubmit={search} className="card mx-auto max-w-2xl space-y-4 p-5 sm:p-6">
+        <div>
+          <p className="text-sm font-bold text-slate-500">{t("Bonjour {name}", { name: profile.first_name })} 👋</p>
+          <h1 className="text-2xl font-extrabold">{t("Où allez-vous ? Trouvez des marchandises à transporter.")}</h1>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div className="space-y-3">
+            <Field label={"📍 " + t("Départ")}><select className="select" value={sFrom} onChange={(e) => { setSFrom(e.target.value); setSFromCom(""); setSErr(""); }}><option value="">{t("Choisir la wilaya")}</option>{WILAYAS.map((x) => <option key={x.code} value={x.name}>{w(x.name)}</option>)}</select></Field>
+            {findWilaya(sFrom) && <CommunePicker code={findWilaya(sFrom)!.code} value={sFromCom} onChange={setSFromCom} label={t("Commune de départ")} optional />}
+          </div>
+          <div className="space-y-3">
+            <Field label={"🏁 " + t("Arrivée")}><select className="select" value={sTo} onChange={(e) => { setSTo(e.target.value); setSToCom(""); setSErr(""); }}><option value="">{t("Choisir la wilaya")}</option>{WILAYAS.map((x) => <option key={x.code} value={x.name}>{w(x.name)}</option>)}</select></Field>
+            {findWilaya(sTo) && <CommunePicker code={findWilaya(sTo)!.code} value={sToCom} onChange={setSToCom} label={t("Commune d'arrivée")} optional />}
           </div>
         </div>
-      )}
+        {sErr && <p className="text-sm font-bold text-rose-600">{sErr}</p>}
+        <button type="submit" disabled={driver.approval !== "approved"} className="btn btn-primary w-full !py-3.5 text-base">🔎 {t("Rechercher")}</button>
+        <div className="flex flex-wrap gap-2 text-sm font-bold">
+          <Link href="/driver/requests" className="text-brand-pink">📦 {t("Voir toutes les demandes")}</Link>
+          <span className="text-slate-300">·</span>
+          <Link href="/driver/trips" className="text-brand-pink">🗓 {t("Annoncer un trajet")}</Link>
+        </div>
+      </form>
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {[[t("Courses en cours"), active.length], [t("Livrées"), done.length], [t("Gains nets du mois"), da(net)], [t("Commissions à verser"), da(unpaid)]].map(([k, v]) => (

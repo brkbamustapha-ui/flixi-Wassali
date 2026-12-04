@@ -9,6 +9,7 @@ import { Logo } from "./Logo";
 import { Alert, Spinner } from "./ui";
 import { useI18n } from "@/lib/i18n";
 import LangSwitch from "./LangSwitch";
+import ThemeSwitch from "./ThemeSwitch";
 import EventsHost from "./EventsHost";
 import NotifBell from "./NotifBell";
 import { TermsGate, LocationGuard, BanScreen, TERMS_VERSION } from "./DriverGate";
@@ -107,6 +108,7 @@ export function AppGuard({ role, nav, children }: { role: "client" | "driver"; n
               <span className="hidden text-sm font-bold lg:block">{profile.first_name}</span>
               <NotifBell sb={sb} role={role} />
               <LangSwitch />
+              <ThemeSwitch />
               <RoleSwitch to={role === "driver" ? "client" : "driver"} compact />
               <button onClick={logout} className="btn btn-ghost !px-2 !py-1.5 text-xs sm:!px-3 sm:text-sm">{t("Quitter")}</button>
             </div>

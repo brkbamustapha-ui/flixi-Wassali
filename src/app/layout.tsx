@@ -5,6 +5,7 @@ import "./globals.css";
 import Splash from "@/components/Splash";
 import FormGuard from "@/components/FormGuard";
 import { introBootScript } from "@/lib/intro";
+import { themeBootScript } from "@/lib/theme";
 import { I18nProvider } from "@/lib/i18n";
 import { DEFAULT_LANG, LANG_COOKIE, htmlLang, isLang, isRtl } from "@/lib/i18n/config";
 
@@ -24,6 +25,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang={htmlLang(lang)} dir={isRtl(lang) ? "rtl" : "ltr"} className={`${jakarta.variable} ${cairo.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: introBootScript }} />
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>
       <body>
         <I18nProvider initial={lang}>

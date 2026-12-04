@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import LangSwitch from "@/components/LangSwitch";
+import ThemeSwitch from "@/components/ThemeSwitch";
 import { useI18n } from "@/lib/i18n";
 import { useAutoEnter } from "@/lib/useAutoEnter";
 import { Spinner } from "@/components/ui";
@@ -22,6 +23,7 @@ export default function Home() {
         <span className="min-w-0 shrink"><Logo size={36} /></span>
         <nav className="flex items-center gap-2 text-sm font-bold">
           <LangSwitch />
+          <ThemeSwitch />
           <Link href="/client/login" className="btn btn-ghost !py-2">{t("Client")}</Link>
           <Link href="/driver/login" className="btn btn-primary !py-2">{t("Transporteur")}</Link>
         </nav>

@@ -87,6 +87,16 @@ export default function Trips() {
   }, [sb]);
   useEffect(() => { load(); }, [load]);
   useAutoRefresh(load, 5000);
+  // Arrivée depuis la recherche de l'accueil : le formulaire est déjà rempli (départ, arrivée, communes).
+  useEffect(() => {
+    const q = new URLSearchParams(location.search);
+    const f = findWilaya(q.get("from")), tt = findWilaya(q.get("to"));
+    if (f) setFromW(f.name);
+    if (tt) setToW(tt.name);
+    if (f && q.get("fromCom")) setFromCom(q.get("fromCom")!);
+    if (tt && q.get("toCom")) setToCom(q.get("toCom")!);
+    if (f || tt) setTimeout(() => document.querySelector("form")?.scrollIntoView({ behavior: "smooth", block: "start" }), 300);
+  }, []);
 
   async function add(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();

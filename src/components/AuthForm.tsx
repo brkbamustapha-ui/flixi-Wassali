@@ -10,6 +10,7 @@ import { useAutoEnter } from "@/lib/useAutoEnter";
 import { Logo } from "./Logo";
 import { useI18n } from "@/lib/i18n";
 import LangSwitch from "./LangSwitch";
+import ThemeSwitch from "./ThemeSwitch";
 
 export function GoogleButton({ role }: { role: "client" | "driver" }) {
   const { t } = useI18n();
@@ -102,7 +103,7 @@ export default function AuthForm({ role }: { role: "client" | "driver" }) {
   return (
     <div className="grad-soft flex min-h-screen items-center justify-center px-4 py-10">
       <div className="w-full max-w-md">
-        <div className="mb-2 flex justify-end"><LangSwitch /></div>
+        <div className="mb-2 flex justify-end gap-2"><ThemeSwitch /><LangSwitch /></div>
         <Link href="/" className="mb-6 flex justify-center"><Logo size={46} /></Link>
         <div className="card p-6 sm:p-8">
           <div className={`mb-5 rounded-2xl p-4 text-white ${isDriver ? "bg-gradient-to-r from-violet-600 to-fuchsia-500" : "grad-bg"}`}>

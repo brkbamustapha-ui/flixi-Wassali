@@ -92,6 +92,7 @@ export default function NewOrder() {
     const q = new URLSearchParams(location.search);
     if (q.get("from") && findWilaya(q.get("from"))) setFrom(q.get("from")!);
     if (q.get("to") && findWilaya(q.get("to"))) setTo(q.get("to")!);
+    if (q.get("vehicle") && (VEHICLE_TYPES as readonly string[]).includes(q.get("vehicle")!)) setVehicle(q.get("vehicle")!);
   }, []);
   useEffect(() => { if (skip.current.from) { skip.current.from = false; return; } setFromPt(null); setFromCom(""); setMapWarn((m) => ({ ...m, from: undefined })); }, [from]);
   useEffect(() => { if (skip.current.to) { skip.current.to = false; return; } setToPt(null); setToCom(""); setMapWarn((m) => ({ ...m, to: undefined })); }, [to]);
