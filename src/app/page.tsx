@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import LangSwitch from "@/components/LangSwitch";
 import ThemeSwitch from "@/components/ThemeSwitch";
+import InstallApp from "@/components/InstallApp";
 import { useI18n } from "@/lib/i18n";
 import { useAutoEnter } from "@/lib/useAutoEnter";
 import { Spinner } from "@/components/ui";
@@ -38,7 +39,8 @@ export default function Home() {
           {t("Fixez votre prix, laissez les transporteurs vérifiés enchérir, choisissez la meilleure offre et suivez la livraison en direct.")}
         </p>
 
-        <p className="mt-10 text-sm font-bold uppercase tracking-widest text-slate-500">{t("Vous êtes…")}</p>
+        <div className="mt-6 flex justify-center"><InstallApp /></div>
+        <p className="mt-6 text-sm font-bold uppercase tracking-widest text-slate-500">{t("Vous êtes…")}</p>
         <div className="mx-auto mt-4 grid max-w-3xl gap-5 md:grid-cols-2">
           <Link href="/client/login" className="group relative overflow-hidden rounded-3xl p-7 text-start text-white shadow-xl transition hover:-translate-y-1 grad-bg">
             <div className="text-5xl">📦</div>

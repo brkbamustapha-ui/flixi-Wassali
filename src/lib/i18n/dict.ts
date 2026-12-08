@@ -1130,4 +1130,8 @@ export const DICT: Record<string, [string, string, string]> = {
   "Toutes vos courses, de l'offre envoyée à la livraison, avec la date de chaque étape.": ["All your trips, from the offer sent to delivery, with the date of each step.", "كل رحلاتك من إرسال العرض إلى التسليم مع تاريخ كل مرحلة.", "الكورسات تاعك كاملين، من العرض لين التسليم، مع التاريخ تاع كل مرحلة."],
   "Annulée par le client": ["Cancelled by the client", "ألغاها الزبون", "الزبون لغاها"],
   "Annulée par vous": ["Cancelled by you", "ألغيتها أنت", "نتا لغيتها"],
+  "Installer l'application": ["Install the app", "تثبيت التطبيق", "ثبّت التطبيق"],
+  "Installer sur iPhone": ["Install on iPhone", "التثبيت على آيفون", "التثبيت على الآيفون"],
+  "Touchez le bouton Partager de Safari (le carré avec la flèche).": ["Tap Safari's Share button (the square with the arrow).", "اضغط على زر المشاركة في سفاري (المربع والسهم).", "اضغط على زر Partager تاع سفاري (المربع بالسهم)."],
+  "Choisissez « Sur l'écran d'accueil ».": ["Choose “Add to Home Screen”.", "اختر «إضافة إلى الشاشة الرئيسية».", "اختار «إضافة إلى الشاشة الرئيسية»."],
 };

@@ -15,6 +15,9 @@ const cairo = Cairo({ subsets: ["arabic", "latin"], variable: "--font-cairo", we
 export const metadata: Metadata = {
   title: "Flixi Wassali — فليكسي وصّالي",
   description: "Transport de marchandises partout en Algérie · نقل السلع في كامل الجزائر",
+  applicationName: "Flixi Wassali",
+  appleWebApp: { capable: true, title: "Flixi Wassali", statusBarStyle: "default" },
+  icons: { icon: "/icon.svg", apple: "/icons/apple-touch-icon.png" },
 };
 export const viewport: Viewport = { themeColor: "#ff2e7e", width: "device-width", initialScale: 1 };
 

@@ -1,4 +1,5 @@
 "use client";
+import InstallApp from "@/components/InstallApp";
 import { FormEvent, useEffect, useState } from "react";
 import { useSession } from "@/components/Session";
 import { Alert, Field } from "@/components/ui";
@@ -36,7 +37,7 @@ export default function Account() {
   return (
     <div className="mx-auto max-w-xl space-y-5">
       <form onSubmit={save} className="card space-y-4 p-6">
-        <h1 className="text-2xl font-extrabold">{t("Mon compte")}</h1>
+        <h1 className="text-2xl font-extrabold">{t("Mon compte")}</h1><InstallApp />
         <p className="text-sm text-slate-500">{t("Client depuis le {d}", { d: date(profile.created_at) })}{rating && rating.count > 0 ? <> · <Stars value={rating.avg} /> {rating.avg} ({rating.count})</> : null}</p>
         <div className="grid grid-cols-2 gap-3">
           <Field label={t("Prénom")}><input name="first" required defaultValue={profile.first_name} className="input" /></Field>

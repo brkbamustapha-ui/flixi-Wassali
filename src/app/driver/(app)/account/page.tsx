@@ -1,4 +1,5 @@
 "use client";
+import InstallApp from "@/components/InstallApp";
 import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSession } from "@/components/Session";
@@ -52,6 +53,7 @@ export default function Account() {
     <div className="mx-auto max-w-xl space-y-5">
       <form onSubmit={send} className="card space-y-4 p-6">
         <div className="flex items-center justify-between"><h1 className="text-2xl font-extrabold">{t("Mon compte")}</h1><span className={`badge ${tone}`}>{t(label)}</span></div>
+        <InstallApp />
         <p className="text-sm text-slate-500">{t("Transporteur depuis le {d}", { d: date(profile.created_at) })}{rating && rating.count > 0 ? <> · <Stars value={rating.avg} /> {rating.avg} ({rating.count})</> : null}</p>
         {profile.warnings > 0 && <Alert>{t("Avertissements : {n} / 2 — au bout de 2 avertissements, le compte est banni.", { n: profile.warnings })}</Alert>}
         <div className="grid grid-cols-2 gap-3">
