@@ -8,7 +8,6 @@ import RequestCard from "@/components/RequestCard";
 import { WILAYAS, findWilaya, wilayasAlong } from "@/lib/wilayas";
 import { useI18n } from "@/lib/i18n";
 import { useAutoRefresh } from "@/lib/useAutoRefresh";
-import { useBidUnread } from "@/components/BidChat";
 import { ORDER_COLS, type Order } from "@/lib/supabase";
 
 const MapView = dynamic(() => import("@/components/MapView"), { ssr: false, loading: () => <div className="h-[300px] animate-pulse rounded-2xl bg-violet-100" /> });
@@ -25,7 +24,6 @@ export default function Requests() {
   const [to, setTo] = useState("");
   const [corr, setCorr] = useState(false);
   const [showMap, setShowMap] = useState(false);
-  const unread = useBidUnread(sb);
   const approved = driver?.approval === "approved";
 
   const load = useCallback(async () => {
@@ -81,7 +79,7 @@ export default function Requests() {
           {list.map((o) => {
             const st = stats[o.id];
             const mine = bids.find((b) => b.order_id === o.id && ["pending", "won"].includes(b.status));
-            return <RequestCard key={o.id} o={o} count={st?.count ?? 0} mine={mine} msgs={mine ? unread[mine.id] ?? 0 : 0} />;
+            return <RequestCard key={o.id} o={o} count={st?.count ?? 0} mine={mine} />;
           })}
         </div>
       )}

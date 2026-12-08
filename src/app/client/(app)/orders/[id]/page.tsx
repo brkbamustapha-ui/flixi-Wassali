@@ -11,7 +11,6 @@ import { ORDER_COLS, type Order } from "@/lib/supabase";
 import OrderDetails from "@/components/OrderDetails";
 import ArchivedBanner from "@/components/ArchivedBanner";
 import CancelPanel from "@/components/CancelPanel";
-import BidChat, { useBidUnread } from "@/components/BidChat";
 import ChatHead, { ChatLauncher } from "@/components/OrderChat";
 import RatePanel, { Stars } from "@/components/RatePanel";
 import { findWilaya } from "@/lib/wilayas";
@@ -38,8 +37,6 @@ export default function ClientOrder() {
   const [confirmEnd, setConfirmEnd] = useState(false);
   const [online, setOnline] = useState<{ drivers: number } | null>(null);
   const [cancelOpen, setCancelOpen] = useState(false);
-  const [chatBid, setChatBid] = useState<string | null>(null);
-  const unread = useBidUnread(sb);
   const [reason, setReason] = useState("");
 
   const load = useCallback(async () => {
@@ -164,12 +161,10 @@ export default function ClientOrder() {
                     </div>
                     {order.phase !== "closed" && (
                       <div className="mt-2 flex flex-wrap items-center gap-2">
-                        <button onClick={() => setChatBid(chatBid === b.id ? null : b.id)} className="btn btn-ghost relative !py-1.5 text-sm">💬 {t("Discuter du prix")}{unread[b.id] ? <span className="absolute -end-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-rose-600 px-1 text-[11px] font-extrabold text-white">{unread[b.id]}</span> : null}</button>
-                        <button disabled={!!busy} onClick={async () => { if (!confirm(t("Valider ce prix ({p}) et choisir ce transporteur ? La course sera confirmée et vos coordonnées seront partagées.", { p: da(b.price) }))) return; await act("choose", () => sb.rpc("flixi_client_choose_bid", { p_bid: b.id })); window.dispatchEvent(new Event("flixi:poll")); }} className="btn btn-primary !py-1.5 text-sm">✔ {t("Valider ce prix et choisir")}</button>
+                        <button disabled={!!busy} onClick={async () => { if (!confirm(t("Choisir ce transporteur au prix de {p} ? La course sera confirmée et vos coordonnées seront partagées.", { p: da(b.price) }))) return; await act("choose", () => sb.rpc("flixi_client_choose_bid", { p_bid: b.id })); window.dispatchEvent(new Event("flixi:poll")); }} className="btn btn-primary !py-1.5 text-sm">✔ {t("Choisir ce transporteur")}</button>
                         {!b.loc_ok && <span className="text-xs font-semibold text-amber-700">📍 {t("Ce transporteur n'a pas partagé sa position récemment")}</span>}
                       </div>
                     )}
-                    {chatBid === b.id && <div className="mt-3"><BidChat sb={sb} orderId={order.id} bidId={b.id} /></div>}
                   </div>
                 ))}
               </div>

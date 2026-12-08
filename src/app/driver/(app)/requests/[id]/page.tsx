@@ -5,7 +5,6 @@ import { useParams, useRouter } from "next/navigation";
 import { useSession } from "@/components/Session";
 import { Alert, Spinner } from "@/components/ui";
 import OrderDetails from "@/components/OrderDetails";
-import BidChat from "@/components/BidChat";
 import { MIN_PRICE, da, vehicleOk, volumeM3, fmtVolume, commissionFor, commissionRate } from "@/lib/format";
 import { pingNow } from "@/lib/location";
 import { focusField } from "@/lib/formFocus";
@@ -162,11 +161,10 @@ export default function RequestDetail() {
               </div>
             )}
             <ol className="space-y-1 rounded-2xl bg-violet-50 p-3 text-sm font-semibold text-slate-700">
-              <li>1️⃣ {t("Discutez avec le client ci-dessous pour vous mettre d'accord sur le prix.")}</li>
-              <li>2️⃣ {t("Le client valide le prix et vous choisit.")}</li>
-              <li>3️⃣ {t("La course est confirmée : vos coordonnées et les siennes apparaissent.")}</li>
+              <li>1️⃣ {t("Le client compare les offres et choisit un transporteur.")}</li>
+              <li>2️⃣ {t("Si c'est vous, la course est confirmée : vos coordonnées et les siennes apparaissent.")}</li>
+              <li>3️⃣ {t("Retrouvez-la ensuite dans votre carnet de bord (Mes trajets).")}</li>
             </ol>
-            <BidChat sb={sb} orderId={o.id} bidId={bid.id} />
           </div>
         )}
 

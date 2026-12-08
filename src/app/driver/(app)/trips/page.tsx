@@ -7,6 +7,7 @@ import { AuctionBanner } from "@/components/Countdown";
 import { MIN_PRICE, VEHICLE_TYPES, auctionPreview, da, departDate, commissionFor } from "@/lib/format";
 import { WILAYAS, findWilaya } from "@/lib/wilayas";
 import CommunePicker from "@/components/CommunePicker";
+import Logbook from "@/components/Logbook";
 import { Gallery, MapsButtons } from "@/components/OrderDetails";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { Stars } from "@/components/RatePanel";
@@ -309,6 +310,7 @@ export default function Trips() {
           </div>
         ))}
       </div>
+      <div className="lg:col-span-5"><Logbook /></div>
     </div>
   );
 }

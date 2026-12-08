@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useSession } from "@/components/Session";
 import { Spinner } from "@/components/ui";
 import RequestCard from "@/components/RequestCard";
-import { useBidUnread } from "@/components/BidChat";
 import { vehicleOk } from "@/lib/format";
 import { findWilaya, wilayasAlong } from "@/lib/wilayas";
 import { useI18n } from "@/lib/i18n";
@@ -22,7 +21,6 @@ export default function DriverSearch() {
   const [bids, setBids] = useState<Bid[]>([]);
   const [stats, setStats] = useState<Record<string, Stat>>({});
   const [q, setQ] = useState<{ from: string; to: string; fromCom: string; toCom: string } | null>(null);
-  const unread = useBidUnread(sb);
 
   useEffect(() => { const p = new URLSearchParams(location.search); setQ({ from: p.get("from") ?? "", to: p.get("to") ?? "", fromCom: p.get("fromCom") ?? "", toCom: p.get("toCom") ?? "" }); }, []);
   const load = useCallback(async () => {
@@ -75,7 +73,7 @@ export default function DriverSearch() {
           <div className="space-y-3">
             {list.map((o) => {
               const mine = bids.find((b) => b.order_id === o.id && ["pending", "won"].includes(b.status));
-              return <RequestCard key={o.id} o={o} count={stats[o.id]?.count ?? 0} mine={mine} msgs={mine ? unread[mine.id] ?? 0 : 0} />;
+              return <RequestCard key={o.id} o={o} count={stats[o.id]?.count ?? 0} mine={mine} />;
             })}
           </div>
           <Link href={`/driver/trips?${qs.toString()}`} className="btn btn-ghost w-full">➕ {t("Aucune ne convient ? Créer mon annonce de trajet")}</Link>

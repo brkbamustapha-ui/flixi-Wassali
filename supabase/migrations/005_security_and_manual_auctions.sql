@@ -164,3 +164,5 @@ alter policy trips_update_own on public.flixi_trips using (driver_id = auth.uid(
 
 -- Messagerie fermée après la course : flixi_order_messages / flixi_unread_messages ne servent plus que matched/in_transit;
 -- trigger flixi_purge_chat_on_delivery supprime les messages quand la commande passe à 'delivered' (anciens messages purgés).
+
+-- Carnet de bord transporteur: flixi_driver_logbook(). Discussion avant validation supprimée: flixi_bid_send lève 'messagerie indisponible', flixi_bid_messages/unread vides, flixi_bid_messages purgée.
