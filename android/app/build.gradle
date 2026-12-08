@@ -1,0 +1,34 @@
+plugins { id "com.android.application" }
+
+android {
+    namespace "dz.flixi.wassali"
+    compileSdk 34
+    defaultConfig {
+        applicationId "dz.flixi.wassali"
+        minSdk 23
+        targetSdk 34
+        versionCode 1
+        versionName "1.0.0"
+    }
+    signingConfigs {
+        release {
+            // Le fichier de clé et les mots de passe ne sont JAMAIS dans le dépôt : variables d'environnement.
+            storeFile System.getenv("FLIXI_KEYSTORE") ? file(System.getenv("FLIXI_KEYSTORE")) : null
+            storePassword System.getenv("FLIXI_KEYSTORE_PASSWORD")
+            keyAlias "flixi"
+            keyPassword System.getenv("FLIXI_KEYSTORE_PASSWORD")
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+
+dependencies {
+    implementation "com.google.androidbrowserhelper:androidbrowserhelper:2.5.0"
+    implementation "com.google.androidbrowserhelper:locationdelegation:1.1.1"
+}

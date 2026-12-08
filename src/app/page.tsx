@@ -39,7 +39,7 @@ export default function Home() {
           {t("Fixez votre prix, laissez les transporteurs vérifiés enchérir, choisissez la meilleure offre et suivez la livraison en direct.")}
         </p>
 
-        <div className="mt-6 flex justify-center"><InstallApp /></div>
+        <div className="mt-6 flex flex-wrap justify-center gap-2"><InstallApp /><a href="/download/flixi-wassali.apk" download className="btn btn-ghost !px-3 !py-1.5 text-xs sm:text-sm">🤖 {t("Télécharger pour Android (APK)")}</a></div>
         <p className="mt-6 text-sm font-bold uppercase tracking-widest text-slate-500">{t("Vous êtes…")}</p>
         <div className="mx-auto mt-4 grid max-w-3xl gap-5 md:grid-cols-2">
           <Link href="/client/login" className="group relative overflow-hidden rounded-3xl p-7 text-start text-white shadow-xl transition hover:-translate-y-1 grad-bg">

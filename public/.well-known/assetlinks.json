@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "dz.flixi.wassali",
+    "sha256_cert_fingerprints": ["EE:68:1F:56:34:DE:30:85:71:8F:DA:B4:89:35:04:4C:91:1C:81:79:48:62:4E:69:77:4B:86:4A:76:88:2D:61"]
+  }
+}]
