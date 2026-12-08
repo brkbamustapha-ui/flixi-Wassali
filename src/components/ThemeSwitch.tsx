@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/lib/i18n";
+import { useDropAlign } from "@/lib/useDropAlign";
 import { THEMES, THEME_KEY, isTheme, type ThemeCode } from "@/lib/theme";
 
 function apply(code: ThemeCode) {
@@ -16,6 +17,7 @@ export default function ThemeSwitch() {
   const [cur, setCur] = useState<ThemeCode>("light");
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const side = useDropAlign(ref, open, 192);
 
   useEffect(() => {
     try { const v = localStorage.getItem(THEME_KEY); if (isTheme(v)) setCur(v); } catch { /* stockage indisponible */ }
@@ -37,7 +39,7 @@ export default function ThemeSwitch() {
         <span aria-hidden>🎨</span><span aria-hidden className="hidden sm:inline">{now.icon}</span>
       </button>
       {open && (
-        <ul role="listbox" className="absolute end-0 z-50 mt-2 w-48 overflow-hidden rounded-2xl border border-violet-100 bg-white py-1 shadow-xl">
+        <ul role="listbox" className={`absolute ${side === "right" ? "right-0" : "left-0"} z-50 mt-2 w-48 overflow-hidden rounded-2xl border border-violet-100 bg-white py-1 shadow-xl`}>
           {THEMES.map((x) => (
             <li key={x.code}>
               <button type="button" role="option" aria-selected={x.code === cur} onClick={() => pick(x.code)}

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/lib/i18n";
+import { useDropAlign } from "@/lib/useDropAlign";
 import { LANGS } from "@/lib/i18n/config";
 
 /** Sélecteur de langue : الدارجة (Oran) · العربية · Français · English */
@@ -8,6 +9,7 @@ export default function LangSwitch({ dark = false }: { dark?: boolean }) {
   const { lang, setLang } = useI18n();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const side = useDropAlign(ref, open, 176);
   const cur = LANGS.find((l) => l.code === lang)!;
 
   useEffect(() => {
@@ -23,7 +25,7 @@ export default function LangSwitch({ dark = false }: { dark?: boolean }) {
         <span aria-hidden>🌐</span>{cur.short}
       </button>
       {open && (
-        <ul role="listbox" className="absolute end-0 z-50 mt-2 w-44 overflow-hidden rounded-2xl border border-violet-100 bg-white py-1 shadow-xl">
+        <ul role="listbox" className={`absolute ${side === "right" ? "right-0" : "left-0"} z-50 mt-2 w-44 overflow-hidden rounded-2xl border border-violet-100 bg-white py-1 shadow-xl`}>
           {LANGS.map((l) => (
             <li key={l.code}>
               <button type="button" role="option" aria-selected={l.code === lang} onClick={() => { setLang(l.code); setOpen(false); }}
