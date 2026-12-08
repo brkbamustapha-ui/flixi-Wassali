@@ -187,7 +187,7 @@ export default function DriverOrder() {
           <MapView height={360} markers={markers} line={markers.filter((m) => m.emoji !== "🚚").map((m) => [m.lat, m.lng] as [number, number])} />
           {tracking && <p className="text-xs text-slate-500">{t("Gardez cette page ouverte et la localisation activée : le client suit votre position en direct.")}</p>}
         </div>
-        {["matched", "in_transit", "delivered"].includes(order.status) && <><ChatLauncher /><ChatHead sb={sb} orderId={id} open={order.status !== "delivered"} refLabel={order.ref} other="client" /></>}
+        {["matched", "in_transit"].includes(order.status) && <><ChatLauncher /><ChatHead sb={sb} orderId={id} open refLabel={order.ref} other="client" /></>}
         {order.status === "delivered" && <RatePanel sb={sb} orderId={id} who="driver" />}
       </div>
     </div>

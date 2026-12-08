@@ -161,3 +161,6 @@ alter policy trips_update_own on public.flixi_trips using (driver_id = auth.uid(
 -- Pre-match price chat: table flixi_bid_messages (RLS on, no direct grants) + RPCs
 -- flixi_bid_messages(uuid), flixi_bid_send(uuid,text), flixi_bid_mark_read(uuid), flixi_bid_unread().
 -- Applied directly on the project; notifies the counterparty with kind 'bid_message'.
+
+-- Messagerie fermée après la course : flixi_order_messages / flixi_unread_messages ne servent plus que matched/in_transit;
+-- trigger flixi_purge_chat_on_delivery supprime les messages quand la commande passe à 'delivered' (anciens messages purgés).

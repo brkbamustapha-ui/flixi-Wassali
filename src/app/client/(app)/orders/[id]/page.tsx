@@ -205,7 +205,7 @@ export default function ClientOrder() {
             </div>
           </div>
         )}
-        {["matched", "in_transit", "delivered"].includes(order.status) && <><ChatLauncher /><ChatHead sb={sb} orderId={id} open={order.status !== "delivered"} refLabel={order.ref} other="driver" /></>}
+        {["matched", "in_transit"].includes(order.status) && <><ChatLauncher /><ChatHead sb={sb} orderId={id} open refLabel={order.ref} other="driver" /></>}
         {order.status === "delivered" && <RatePanel sb={sb} orderId={id} who="client" />}
         {order.status === "expired" && (
           <div className="card space-y-3 p-5">
