@@ -18,7 +18,7 @@ export default function CommunePicker({ code, value, onChange, label, onList, op
     <Field label={optional ? `${label} (${t("optionnel")})` : label}>
       <select className="select" required={!optional} value={value} onChange={(e) => onChange(e.target.value)}>
         <option value="" disabled={!optional}>{optional ? t("Toute la wilaya (non précisée)") : t("Choisir la commune")}</option>
-        {list.map((c) => <option key={c[0]} value={c[0]}>{lang === "ar" || lang === "dz" ? c[1] : c[0]}</option>)}
+        {list.map((c) => <option key={c[0]} value={c[0]}>{lang === "ar" ? c[1] : c[0]}</option>)}
       </select>
     </Field>
   );

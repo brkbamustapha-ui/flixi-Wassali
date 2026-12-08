@@ -4,7 +4,6 @@ import { useEffect, useSyncExternalStore } from "react";
 import { INTRO_SESSION_KEY } from "@/lib/intro";
 import { useI18n } from "@/lib/i18n";
 import { LogoIntro } from "./LogoIntro";
-import { introSoundPlaying, playIntroSound, stopIntroSound } from "@/lib/introSound";
 
 /* --- état partagé (comme un rideau d'ouverture : joué une fois par session) --- */
 type IntroState = "playing" | "done";
@@ -17,7 +16,6 @@ const introStore = {
   finish() {
     if (finished) return;
     finished = true;
-    stopIntroSound();
     try { sessionStorage.setItem(INTRO_SESSION_KEY, "1"); } catch {}
     listeners.forEach((l) => l());
   },
@@ -36,17 +34,11 @@ export default function Splash() {
     if (done || finished || document.documentElement.dataset.intro === "skip") return;
     const root = document.documentElement;
     root.style.overflow = "hidden";
-    // Son automatique avec l'animation ; si le navigateur le bloque, il démarre au premier geste PENDANT l'animation seulement.
-    const unlock = () => { playIntroSound(); };
-    if (!reduce) {
-      playIntroSound().then((ok) => { if (!ok) ["pointerdown", "touchend", "keydown"].forEach((e) => window.addEventListener(e, unlock, { once: true })); });
-    }
     const safety = window.setTimeout(introStore.finish, reduce ? 500 : 5200);
     window.addEventListener("keydown", introStore.finish, { once: true });
     return () => {
       window.clearTimeout(safety);
       window.removeEventListener("keydown", introStore.finish);
-      ["pointerdown", "touchend", "keydown"].forEach((e) => window.removeEventListener(e, unlock));
       root.style.overflow = "";
     };
   }, [done, reduce]);
@@ -58,7 +50,7 @@ export default function Splash() {
           key="intro"
           className="intro-overlay fixed inset-0 z-[9999] flex cursor-pointer items-center justify-center"
           style={{ background: "radial-gradient(900px 620px at 50% 42%, #3a1a70 0%, #1a1233 58%, #100a22 100%)" }}
-          onClick={() => { if (!introSoundPlaying() && !reduce) { playIntroSound().then((ok) => { if (!ok) introStore.finish(); }); } else introStore.finish(); }}
+          onClick={introStore.finish}
           initial={{ clipPath: "inset(0 0 0% 0)" }}
           exit={{ clipPath: "inset(0 0 100% 0)" }}
           transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1] }}

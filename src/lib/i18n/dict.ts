@@ -1135,4 +1135,5 @@ export const DICT: Record<string, [string, string, string]> = {
   "Touchez le bouton Partager de Safari (le carré avec la flèche).": ["Tap Safari's Share button (the square with the arrow).", "اضغط على زر المشاركة في سفاري (المربع والسهم).", "اضغط على زر Partager تاع سفاري (المربع بالسهم)."],
   "Choisissez « Sur l'écran d'accueil ».": ["Choose “Add to Home Screen”.", "اختر «إضافة إلى الشاشة الرئيسية».", "اختار «إضافة إلى الشاشة الرئيسية»."],
   "Télécharger pour Android (APK)": ["Download for Android (APK)", "تحميل لأندرويد (APK)", "حمّل لأندرويد (APK)"],
+  "Télécharger pour Windows (PC)": ["Download for Windows (PC)", "تحميل لويندوز (كمبيوتر)", "تحميل لويندوز (كمبيوتر)"],
 };

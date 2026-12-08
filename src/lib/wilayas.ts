@@ -19,7 +19,7 @@ export const WILAYAS: Wilaya[] = [
   [56, "Djanet", 24.55, 9.48], [57, "El M'Ghair", 33.95, 5.92], [58, "El Menia", 30.58, 2.88],
 ].map(([code, name, lat, lng]) => ({ code, name, ar: AR[(code as number) - 1], lat, lng }) as Wilaya);
 
-export const wilayaLabel = (w: Wilaya, lang: string = "fr") => `${String(w.code).padStart(2, "0")} - ${lang === "ar" || lang === "dz" ? w.ar : w.name}`;
+export const wilayaLabel = (w: Wilaya, lang: string = "fr") => `${String(w.code).padStart(2, "0")} - ${lang === "ar" ? w.ar : w.name}`;
 export const findWilaya = (name?: string | null) => WILAYAS.find((w) => w.name === name);
 
 export const distKm = (a: { lat: number; lng: number }, b: { lat: number; lng: number }) => {

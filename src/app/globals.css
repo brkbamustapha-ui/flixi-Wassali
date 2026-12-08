@@ -11,8 +11,9 @@
   --font-sans: var(--font-jakarta), var(--font-cairo), ui-sans-serif, system-ui, "Segoe UI", Arial, sans-serif;
 }
 
-html { scroll-behavior: smooth; }
-body { background: var(--bg); color: var(--fg); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+html { scroll-behavior: smooth; max-width: 100%; overflow-x: clip; }
+img, svg, video { max-width: 100%; }
+body { overflow-x: clip; max-width: 100vw; background: var(--bg); color: var(--fg); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 
 .grad-text { background: linear-gradient(90deg, #ff7a1a, #ff2e7e 55%, #7b3ff2); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .grad-bg { background: linear-gradient(120deg, #ff8a1f 0%, #ff2e7e 52%, #7b3ff2 100%); }

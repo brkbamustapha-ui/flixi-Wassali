@@ -20,9 +20,9 @@ export default function Home() {
   if (checking) return <div className="grad-soft min-h-screen pt-40"><Spinner /></div>;
   return (
     <div className="grad-soft min-h-screen">
-      <header className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-4 sm:px-4 sm:py-5">
+      <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-2 gap-y-3 px-3 py-4 sm:px-4 sm:py-5">
         <span className="min-w-0 shrink"><Logo size={36} /></span>
-        <nav className="flex items-center gap-2 text-sm font-bold">
+        <nav className="flex flex-wrap items-center gap-2 text-sm font-bold">
           <LangSwitch />
           <ThemeSwitch />
           <Link href="/client/login" className="btn btn-ghost !py-2">{t("Client")}</Link>
@@ -39,7 +39,7 @@ export default function Home() {
           {t("Fixez votre prix, laissez les transporteurs vérifiés enchérir, choisissez la meilleure offre et suivez la livraison en direct.")}
         </p>
 
-        <div className="mt-6 flex flex-wrap justify-center gap-2"><InstallApp /><a href="/download/flixi-wassali.apk" download className="btn btn-ghost !px-3 !py-1.5 text-xs sm:text-sm">🤖 {t("Télécharger pour Android (APK)")}</a></div>
+        <div className="mt-6 flex flex-wrap justify-center gap-2"><InstallApp /><a href="/download/flixi-wassali.apk" download className="btn btn-ghost !px-3 !py-1.5 text-xs sm:text-sm">🤖 {t("Télécharger pour Android (APK)")}</a><a href="/download/Flixi-Wassali-Setup.exe" download className="btn btn-ghost !px-3 !py-1.5 text-xs sm:text-sm">🪟 {t("Télécharger pour Windows (PC)")}</a></div>
         <p className="mt-6 text-sm font-bold uppercase tracking-widest text-slate-500">{t("Vous êtes…")}</p>
         <div className="mx-auto mt-4 grid max-w-3xl gap-5 md:grid-cols-2">
           <Link href="/client/login" className="group relative overflow-hidden rounded-3xl p-7 text-start text-white shadow-xl transition hover:-translate-y-1 grad-bg">
