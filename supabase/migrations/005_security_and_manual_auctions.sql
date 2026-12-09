@@ -166,3 +166,7 @@ alter policy trips_update_own on public.flixi_trips using (driver_id = auth.uid(
 -- trigger flixi_purge_chat_on_delivery supprime les messages quand la commande passe à 'delivered' (anciens messages purgés).
 
 -- Carnet de bord transporteur: flixi_driver_logbook(). Discussion avant validation supprimée: flixi_bid_send lève 'messagerie indisponible', flixi_bid_messages/unread vides, flixi_bid_messages purgée.
+
+-- Suppression de compte (Google Play) : flixi_delete_my_account() — refuse s'il reste une course en cours ou des commissions impayées;
+-- sinon efface annonces ouvertes, offres, trajets, messages, notifications, contacts, positions; vide le dossier transporteur;
+-- anonymise le profil; rend la connexion impossible (auth.users anonymisé, sessions/identités supprimées).

@@ -1,5 +1,7 @@
 "use client";
+import Link from "next/link";
 import InstallApp from "@/components/InstallApp";
+import DeleteAccount from "@/components/DeleteAccount";
 import { FormEvent, useEffect, useState } from "react";
 import { useSession } from "@/components/Session";
 import { Alert, Field } from "@/components/ui";
@@ -55,7 +57,8 @@ export default function Account() {
       {msg && <Alert kind={msg.k}>{msg.t}</Alert>}
       <RoleSwitch to="driver" />
       <div className="card p-6"><ContactsManager sb={sb} onChanged={refresh} /></div>
-      <div className="card space-y-2 p-6"><p className="text-sm font-bold">{t("Besoin d'aide ?")}</p><SupportContact /></div>
+      <div className="card space-y-2 p-6"><Link href="/confidentialite" target="_blank" className="btn btn-ghost w-full text-sm">🔒 {t("Politique de confidentialité")}</Link><p className="text-sm font-bold">{t("Besoin d'aide ?")}</p><SupportContact /></div>
+      <DeleteAccount />
     </div>
   );
 }

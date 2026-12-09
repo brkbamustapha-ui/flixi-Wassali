@@ -1,5 +1,6 @@
 "use client";
 import InstallApp from "@/components/InstallApp";
+import DeleteAccount from "@/components/DeleteAccount";
 import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSession } from "@/components/Session";
@@ -92,8 +93,10 @@ export default function Account() {
       <div className="card p-6"><ContactsManager sb={sb} onChanged={refresh} /></div>
       <div className="card space-y-3 p-6">
         <Link href="/conditions" target="_blank" className="btn btn-ghost w-full text-sm">📄 {t("Relire les conditions d'utilisation")}</Link>
+        <Link href="/confidentialite" target="_blank" className="btn btn-ghost w-full text-sm">🔒 {t("Politique de confidentialité")}</Link>
         <p className="text-sm font-bold">{t("Besoin d'aide ?")}</p><SupportContact />
       </div>
+      <DeleteAccount />
     </div>
   );
 }

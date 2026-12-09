@@ -1136,4 +1136,11 @@ export const DICT: Record<string, [string, string, string]> = {
   "Choisissez « Sur l'écran d'accueil ».": ["Choose “Add to Home Screen”.", "اختر «إضافة إلى الشاشة الرئيسية».", "اختار «إضافة إلى الشاشة الرئيسية»."],
   "Télécharger pour Android (APK)": ["Download for Android (APK)", "تحميل لأندرويد (APK)", "حمّل لأندرويد (APK)"],
   "Télécharger pour Windows (PC)": ["Download for Windows (PC)", "تحميل لويندوز (كمبيوتر)", "تحميل لويندوز (كمبيوتر)"],
+  "Politique de confidentialité": ["Privacy policy", "سياسة الخصوصية", "سياسة الخصوصية"],
+  "Supprimer mon compte": ["Delete my account", "حذف حسابي", "حذف حسابي"],
+  "Vos données personnelles sont effacées et vous ne pourrez plus vous connecter. Cette action est définitive.": ["Your personal data is erased and you will no longer be able to sign in. This cannot be undone.", "تُمحى بياناتكم الشخصية ولن تتمكنوا من الدخول بعد ذلك. هذا الإجراء نهائي.", "تُمحى بياناتكم الشخصية ولن تتمكنوا من الدخول بعد ذلك. هذا الإجراء نهائي."],
+  "Pour confirmer, tapez SUPPRIMER": ["To confirm, type SUPPRIMER", "للتأكيد اكتبوا SUPPRIMER", "للتأكيد اكتبوا SUPPRIMER"],
+  "Supprimer définitivement": ["Delete permanently", "حذف نهائي", "حذف نهائي"],
+  "Terminez ou annulez vos courses en cours avant de supprimer votre compte.": ["Finish or cancel your trips in progress before deleting your account.", "أنهوا أو ألغوا رحلاتكم الجارية قبل حذف حسابكم.", "أنهوا أو ألغوا رحلاتكم الجارية قبل حذف حسابكم."],
+  "Réglez vos commissions impayées avant de supprimer votre compte, ou contactez le support.": ["Pay your outstanding commissions before deleting your account, or contact support.", "سددوا عمولاتكم المستحقة قبل حذف حسابكم أو اتصلوا بالدعم.", "سددوا عمولاتكم المستحقة قبل حذف حسابكم أو اتصلوا بالدعم."],
 };
