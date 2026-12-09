@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "Flixi Wassali", statusBarStyle: "default" },
   icons: { icon: "/icon.svg", apple: "/icons/apple-touch-icon.png" },
 };
-export const viewport: Viewport = { themeColor: "#ff2e7e", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#ff2e7e", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const c = (await cookies()).get(LANG_COOKIE)?.value;

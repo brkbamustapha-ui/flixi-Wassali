@@ -64,3 +64,9 @@ html[data-theme="dark"] .label, html[data-theme="night"] .label { color: #d4d0e6
 html[data-theme="dark"] .btn-danger, html[data-theme="night"] .btn-danger { background: rgb(190 18 60 / .22); color: #fecdd3; border-color: rgb(254 205 211 / .35); }
 html[data-theme="dark"] .btn-ok, html[data-theme="night"] .btn-ok { background: rgb(4 120 87 / .25); color: #a7f3d0; border-color: rgb(167 243 208 / .35); }
 html[data-theme="dark"] option, html[data-theme="night"] option { background: var(--surface); color: var(--fg); }
+
+/* iPhone / Safari : pas de zoom automatique dans les champs (police ≥ 16 px) + zones sûres (encoche, barre d'accueil) */
+@media (max-width: 640px) { .input, .select, .textarea, input, select, textarea { font-size: 16px; } }
+body { -webkit-text-size-adjust: 100%; }
+header.sticky { padding-top: env(safe-area-inset-top); }
+nav.fixed.bottom-0 { padding-bottom: env(safe-area-inset-bottom); }

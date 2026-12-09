@@ -12,7 +12,7 @@ const csp = [
   "base-uri 'self'",
   "form-action 'self'",
   "object-src 'none'",
-  "upgrade-insecure-requests",
+  ...(process.env.FLIXI_LOCAL_TEST ? [] : ["upgrade-insecure-requests"]), // désactivé seulement pour tester en http local (WebKit)
 ].join("; ");
 
 const security = [
