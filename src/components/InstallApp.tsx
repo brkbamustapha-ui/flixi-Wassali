@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useI18n } from "@/lib/i18n";
+import { useInstalled } from "@/lib/installed";
 
 type BIP = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
 
@@ -11,6 +12,7 @@ export default function InstallApp({ className = "" }: { className?: string }) {
   const [ios, setIos] = useState(false);
   const [help, setHelp] = useState(false);
   const [installed, setInstalled] = useState(false);
+  const inApp = useInstalled();
 
   useEffect(() => {
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
@@ -24,7 +26,7 @@ export default function InstallApp({ className = "" }: { className?: string }) {
     return () => { window.removeEventListener("beforeinstallprompt", onPrompt); window.removeEventListener("appinstalled", onInstalled); };
   }, []);
 
-  if (installed || (!evt && !ios)) return null;
+  if (inApp !== false || installed || (!evt && !ios)) return null;
   return (
     <>
       <button type="button" className={`btn btn-ghost !px-3 !py-1.5 text-xs sm:text-sm ${className}`}

@@ -1,9 +1,11 @@
 "use client";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import LangSwitch from "@/components/LangSwitch";
 import ThemeSwitch from "@/components/ThemeSwitch";
 import InstallApp from "@/components/InstallApp";
+import { useInstalled } from "@/lib/installed";
 import { useI18n } from "@/lib/i18n";
 import { useAutoEnter } from "@/lib/useAutoEnter";
 import { Spinner } from "@/components/ui";
@@ -11,15 +13,19 @@ import { Spinner } from "@/components/ui";
 export default function Home() {
   const { t } = useI18n();
   const checking = useAutoEnter();
+  const installed = useInstalled();
+  const [os, setOs] = useState("");
+  useEffect(() => { const u = navigator.userAgent; setOs(/android/i.test(u) ? "android" : /windows/i.test(u) ? "windows" : /iphone|ipad|ipod/i.test(u) ? "ios" : "other"); }, []);
   const steps = [
     { n: "1", t: t("Publiez"), d: t("Type de marchandise, wilaya de départ et d'arrivée, votre prix (minimum 1 000 DA).") },
     { n: "2", t: t("Comparez"), d: t("Les transporteurs vérifiés envoient leurs prix. Le meilleur prix gagne.") },
     { n: "3", t: t("Confirmez"), d: t("Client et transporteur acceptent : les numéros de téléphone s'affichent.") },
     { n: "4", t: t("Suivez"), d: t("Suivez votre marchandise en direct sur la carte jusqu'à la livraison.") },
   ];
-  if (checking) return <div className="grad-soft min-h-screen pt-40"><Spinner /></div>;
+  // Le contenu est toujours rendu (lisible par Google) ; il reste invisible pendant la vérification de session.
   return (
     <div className="grad-soft min-h-screen">
+      {checking && <div className="fixed inset-0 z-[60] grad-soft pt-40"><Spinner /></div>}
       <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-2 gap-y-3 px-3 py-4 sm:px-4 sm:py-5">
         <span className="min-w-0 shrink"><Logo size={36} /></span>
         <nav className="flex flex-wrap items-center gap-2 text-sm font-bold">
@@ -39,7 +45,7 @@ export default function Home() {
           {t("Fixez votre prix, laissez les transporteurs vérifiés enchérir, choisissez la meilleure offre et suivez la livraison en direct.")}
         </p>
 
-        <div className="mt-6 flex flex-wrap justify-center gap-2"><InstallApp /><a href="/download/flixi-wassali.apk" download className="btn btn-ghost !px-3 !py-1.5 text-xs sm:text-sm">🤖 {t("Télécharger pour Android (APK)")}</a><a href="/download/Flixi-Wassali-Setup.exe" download className="btn btn-ghost !px-3 !py-1.5 text-xs sm:text-sm">🪟 {t("Télécharger pour Windows (PC)")}</a></div>
+        {installed === false && <div className="mt-6 flex flex-wrap justify-center gap-2"><InstallApp />{(os === "android" || os === "other") && <a href="/download/flixi-wassali.apk" download className="btn btn-ghost !px-3 !py-1.5 text-xs sm:text-sm">🤖 {t("Télécharger pour Android (APK)")}</a>}{(os === "windows" || os === "other") && <a href="/download/Flixi-Wassali-Setup.exe" download className="btn btn-ghost !px-3 !py-1.5 text-xs sm:text-sm">🪟 {t("Télécharger pour Windows (PC)")}</a>}</div>}
         <p className="mt-6 text-sm font-bold uppercase tracking-widest text-slate-500">{t("Vous êtes…")}</p>
         <div className="mx-auto mt-4 grid max-w-3xl gap-5 md:grid-cols-2">
           <Link href="/client/login" className="group relative overflow-hidden rounded-3xl p-7 text-start text-white shadow-xl transition hover:-translate-y-1 grad-bg">
