@@ -53,6 +53,19 @@ public class MainActivity extends Activity {
         root.setBackgroundColor(Color.WHITE);
         web = new WebView(this);
         root.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        // Android 15+ : l'application s'affiche sous les barres système ; on réserve la place (barre d'état, de navigation, clavier)
+        root.setOnApplyWindowInsetsListener((v, insets) -> {
+            int top, bottom;
+            if (Build.VERSION.SDK_INT >= 30) {
+                android.graphics.Insets bars = insets.getInsets(android.view.WindowInsets.Type.systemBars() | android.view.WindowInsets.Type.displayCutout());
+                android.graphics.Insets ime = insets.getInsets(android.view.WindowInsets.Type.ime());
+                top = bars.top; bottom = Math.max(bars.bottom, ime.bottom);
+            } else { top = insets.getSystemWindowInsetTop(); bottom = insets.getSystemWindowInsetBottom(); }
+            v.setPadding(0, top, 0, bottom);
+            return insets;
+        });
+        root.setBackgroundColor(Color.parseColor("#FF2E7E")); // couleur derrière la barre d'état
+        web.setBackgroundColor(Color.WHITE);
         setContentView(root);
 
         WebSettings s = web.getSettings();
