@@ -4,7 +4,7 @@ import { Pill, Table, Td } from "@/components/AdminUi";
 import { da, dateTimeFr } from "@/lib/format";
 
 type R = {
-  id: string; kind: "no_show" | "goods_issue" | "driver_cancel" | "client_cancel" | "cancel_refused"; reason: string | null; amount: number | null;
+  id: string; kind: "no_show" | "goods_issue" | "driver_cancel" | "client_cancel" | "cancel_refused" | "abuse"; reason: string | null; amount: number | null;
   status: "open" | "warned" | "closed"; created_at: string; order_id: string | null; route: string | null;
   reporter: string; reporter_role: string; reporter_phone: string;
   against_id: string | null; against: string | null; against_role: string | null; against_phone: string | null; warnings: number | null;
@@ -12,7 +12,7 @@ type R = {
 
 const KIND: Record<R["kind"], string> = {
   no_show: "🚫 Client n'a pas chargé (10 % dû)", goods_issue: "⛔ Marchandise interdite / non conforme", driver_cancel: "↩ Annulation par le transporteur",
-  client_cancel: "↩ Annulation par le client", cancel_refused: "✖ Annulation refusée",
+  client_cancel: "↩ Annulation par le client", cancel_refused: "✖ Annulation refusée", abuse: "⚠ Signalement d'abus",
 };
 
 async function warn(fd: FormData) {

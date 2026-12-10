@@ -170,3 +170,5 @@ alter policy trips_update_own on public.flixi_trips using (driver_id = auth.uid(
 -- Suppression de compte (Google Play) : flixi_delete_my_account() — refuse s'il reste une course en cours ou des commissions impayées;
 -- sinon efface annonces ouvertes, offres, trajets, messages, notifications, contacts, positions; vide le dossier transporteur;
 -- anonymise le profil; rend la connexion impossible (auth.users anonymisé, sessions/identités supprimées).
+
+-- Signalement d'abus (politique UGC de Google Play): kind 'abuse' + flixi_report_abuse(order, reason) pour client/transporteur d'une commande.

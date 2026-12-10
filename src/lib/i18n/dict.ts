@@ -1143,4 +1143,11 @@ export const DICT: Record<string, [string, string, string]> = {
   "Supprimer définitivement": ["Delete permanently", "حذف نهائي", "حذف نهائي"],
   "Terminez ou annulez vos courses en cours avant de supprimer votre compte.": ["Finish or cancel your trips in progress before deleting your account.", "أنهوا أو ألغوا رحلاتكم الجارية قبل حذف حسابكم.", "أنهوا أو ألغوا رحلاتكم الجارية قبل حذف حسابكم."],
   "Réglez vos commissions impayées avant de supprimer votre compte, ou contactez le support.": ["Pay your outstanding commissions before deleting your account, or contact support.", "سددوا عمولاتكم المستحقة قبل حذف حسابكم أو اتصلوا بالدعم.", "سددوا عمولاتكم المستحقة قبل حذف حسابكم أو اتصلوا بالدعم."],
+  "Signaler un problème ou un abus": ["Report a problem or abuse", "الإبلاغ عن مشكلة أو إساءة", "الإبلاغ عن مشكلة أو إساءة"],
+  "Que s'est-il passé ?": ["What happened?", "ماذا حدث؟", "ماذا حدث؟"],
+  "Envoyer le signalement": ["Send report", "إرسال البلاغ", "إرسال البلاغ"],
+  "Merci, votre signalement a été transmis à l'équipe Flixi Wassali.": ["Thank you, your report was sent to the Flixi Wassali team.", "شكرا، تم إرسال بلاغكم إلى فريق فليكسي وصّالي.", "شكرا، تم إرسال بلاغكم إلى فريق فليكسي وصّالي."],
+  "Décrivez le problème en quelques mots.": ["Describe the problem in a few words.", "صفوا المشكلة بكلمات قليلة.", "صفوا المشكلة بكلمات قليلة."],
+  "Commande introuvable.": ["Order not found.", "الطلب غير موجود.", "الطلب غير موجود."],
+  "Vous avez déjà signalé cette commande : l'équipe va l'examiner.": ["You already reported this order: the team will review it.", "سبق أن أبلغتم عن هذا الطلب: سيفحصه الفريق.", "سبق أن أبلغتم عن هذا الطلب: سيفحصه الفريق."],
 };

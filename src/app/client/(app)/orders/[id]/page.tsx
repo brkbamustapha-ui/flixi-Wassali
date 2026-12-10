@@ -12,6 +12,7 @@ import OrderDetails from "@/components/OrderDetails";
 import ArchivedBanner from "@/components/ArchivedBanner";
 import CancelPanel from "@/components/CancelPanel";
 import ChatHead, { ChatLauncher } from "@/components/OrderChat";
+import ReportAbuse from "@/components/ReportAbuse";
 import RatePanel, { Stars } from "@/components/RatePanel";
 import { findWilaya } from "@/lib/wilayas";
 import { useI18n } from "@/lib/i18n";
@@ -200,6 +201,7 @@ export default function ClientOrder() {
             </div>
           </div>
         )}
+        {order.driver_id && <ReportAbuse sb={sb} orderId={id} />}
         {["matched", "in_transit"].includes(order.status) && <><ChatLauncher /><ChatHead sb={sb} orderId={id} open refLabel={order.ref} other="driver" /></>}
         {order.status === "delivered" && <RatePanel sb={sb} orderId={id} who="client" />}
         {order.status === "expired" && (
