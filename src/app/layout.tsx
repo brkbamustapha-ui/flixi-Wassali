@@ -31,7 +31,7 @@ export const viewport: Viewport = { themeColor: "#ff2e7e", width: "device-width"
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const c = (await cookies()).get(LANG_COOKIE)?.value;
-  const lang = isLang(c) ? c : c === "dz" ? "ar" : DEFAULT_LANG; // ancienne darija -> arabe
+  const lang = isLang(c) ? c : DEFAULT_LANG;
   return (
     <html lang={htmlLang(lang)} dir={isRtl(lang) ? "rtl" : "ltr"} className={`${jakarta.variable} ${cairo.variable}`} suppressHydrationWarning>
       <head>

@@ -11,9 +11,9 @@ export type LegalSection = { h: string; p?: string[]; ul?: string[] };
 export type LegalDoc = { title: string; updated: string; intro?: string; sections: LegalSection[] };
 
 /** Page juridique publique (accessible sans compte), dans la langue choisie. */
-export default function LegalPage({ docs, children }: { docs: Record<Lang, LegalDoc>; children?: React.ReactNode }) {
+export default function LegalPage({ docs, children }: { docs: Partial<Record<Lang, LegalDoc>> & { fr: LegalDoc }; children?: React.ReactNode }) {
   const { lang } = useI18n();
-  const d = docs[lang] ?? docs.fr;
+  const d = docs[lang] ?? (lang === "dz" ? docs.ar : undefined) ?? docs.fr;
   return (
     <div className="grad-soft min-h-screen px-4 py-10">
       <div className="mx-auto max-w-3xl">
@@ -36,7 +36,7 @@ export default function LegalPage({ docs, children }: { docs: Record<Lang, Legal
           <div className="rounded-2xl bg-violet-50 p-4"><SupportContact /></div>
         </article>
         <p className="mt-6 text-center text-sm font-bold">
-          <Link href="/conditions" className="text-brand-pink">{lang === "ar" ? "شروط الاستخدام" : lang === "en" ? "Terms of use" : "Conditions d'utilisation"}</Link> · <Link href="/confidentialite" className="text-brand-pink">{lang === "ar" ? "سياسة الخصوصية" : lang === "en" ? "Privacy policy" : "Confidentialité"}</Link> · <Link href="/suppression-compte" className="text-brand-pink">{lang === "ar" ? "حذف الحساب" : lang === "en" ? "Delete account" : "Supprimer mon compte"}</Link>
+          <Link href="/conditions" className="text-brand-pink">{lang === "ar" || lang === "dz" ? "شروط الاستخدام" : lang === "en" ? "Terms of use" : "Conditions d'utilisation"}</Link> · <Link href="/confidentialite" className="text-brand-pink">{lang === "ar" || lang === "dz" ? "سياسة الخصوصية" : lang === "en" ? "Privacy policy" : "Confidentialité"}</Link> · <Link href="/suppression-compte" className="text-brand-pink">{lang === "ar" || lang === "dz" ? "حذف الحساب" : lang === "en" ? "Delete account" : "Supprimer mon compte"}</Link>
         </p>
       </div>
     </div>

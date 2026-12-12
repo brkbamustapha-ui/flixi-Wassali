@@ -172,3 +172,10 @@ alter policy trips_update_own on public.flixi_trips using (driver_id = auth.uid(
 -- anonymise le profil; rend la connexion impossible (auth.users anonymisé, sessions/identités supprimées).
 
 -- Signalement d'abus (politique UGC de Google Play): kind 'abuse' + flixi_report_abuse(order, reason) pour client/transporteur d'une commande.
+
+-- Barème : flixi_commission_for = 12 % (<5000) · 10 % (5000–8000) · 8 % (8000–50000) · 5 % (≥50000).
+-- Fin de course : flixi_order_contacts() = null dès que le transporteur a confirmé la livraison; flixi_my_trips_overview() n'affiche plus ces courses;
+-- flixi_done_reminders() (cron */15) : 3 rappels au client (2 h, 12 h, 30 h après la confirmation du transporteur) et notification 'delivery_overdue'
+-- + 2 rappels (0 h, +6 h, +24 h après l'heure de livraison prévue) au transporteur; colonnes client_remind_n / driver_remind_n; flixi_order_due_at().
+-- Notification nouvelle demande: dernière position connue < 6 h (au lieu de 10 min) dans la wilaya de départ.
+-- Notifications push: flixi_push_subs, flixi_private_config (url + secret du relais /api/push/send), flixi_push_subscribe/unsubscribe, trigger flixi_notifs_push (pg_net).

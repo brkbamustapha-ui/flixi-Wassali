@@ -34,7 +34,7 @@ export function I18nProvider({ initial, children }: { initial: Lang; children: R
   }, []);
 
   const value = useMemo<Ctx>(() => {
-    const idx = lang === "en" ? 0 : 1;
+    const idx = lang === "en" ? 0 : lang === "ar" ? 1 : 2;
     const loc = dateLocale(lang);
     return {
       lang,
@@ -44,7 +44,7 @@ export function I18nProvider({ initial, children }: { initial: Lang; children: R
       w: (name) => {
         const wl = findWilaya(name);
         if (!wl) return name ?? "";
-        return lang === "ar" ? wl.ar : wl.name;
+        return lang === "ar" || lang === "dz" ? wl.ar : wl.name;
       },
       date: (d) => (d ? new Date(d).toLocaleDateString(loc, { day: "2-digit", month: "short", year: "numeric" }) : "-"),
       dateTime: (d) => (d ? new Date(d).toLocaleString(loc, { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "-"),

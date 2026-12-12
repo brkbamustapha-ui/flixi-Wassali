@@ -27,7 +27,8 @@ export function useNotifText(role: "client" | "driver") {
       case "cancel_review": return t("L'administration a validé l'annulation de la course {r} : c'est à vous de l'accepter ou de la refuser.", { r: n.params.ref ?? r });
       case "cancel_admin_ok": return t("L'administration a validé votre demande d'annulation ({r}) : en attente de l'autre partie.", { r: n.params.ref ?? r });
       case "cancel_refused": return t("L'administration a refusé votre demande d'annulation ({r}).", { r: n.params.ref ?? r });
-      case "done_reminder": return t("Rappel : la course {r} n'est pas terminée. Confirmez la fin de la course pour la finaliser.", { r: n.params.ref ?? r });
+      case "done_reminder": return n.params.by === "client" ? t("Rappel : le transporteur a livré la course {r}. Confirmez la fin de la course pour la terminer.", { r: n.params.ref ?? r }) : t("Rappel : la course {r} n'est pas terminée. Confirmez la fin de la course pour la finaliser.", { r: n.params.ref ?? r });
+      case "delivery_overdue": return t("La date de livraison prévue de la course {r} est dépassée : confirmez la livraison dès que la marchandise est livrée.", { r: n.params.ref ?? r });
       case "cancelled": return t("Course annulée par {who} ({r})", { who: n.params.by === "driver" ? t("le transporteur") : t("le client"), r });
       case "warning": return t("Avertissement {n}/2 : au bout de 2 avertissements votre compte est banni.", { n: n.params.count ?? 1 });
       case "bid_message": return t("Nouveau message sur l'offre {r} : {m}", { r: n.params.ref ?? "", m: n.params.text ?? "" });

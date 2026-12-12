@@ -27,6 +27,7 @@ export default function RequestCard({ o, count = 0, mine, msgs = 0 }: { o: Order
         <Chip icon="🚚">{o.vehicle_wanted ? t(o.vehicle_wanted) : t("Tout véhicule")}</Chip>
         <Chip icon="📦">{vol ?? t("Volume non précisé")}</Chip>
         <Chip icon="⚖️">{o.weight_kg ? `${o.weight_kg} kg` : t("Poids non précisé")}</Chip>
+        {o.has_img && <Chip icon="📷">{t("Photos")}</Chip>}
         <Chip icon="🗓">{o.depart_date ? t("{d} à {h}", { d: date(o.depart_date), h: (o.depart_time ?? "").slice(0, 5) }) : "—"}</Chip>
       </div>
       <div className="flex items-end justify-between gap-2 border-t border-violet-50 pt-3">

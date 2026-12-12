@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Order } from "@/lib/supabase";
 import { mapsLink } from "@/lib/format";
@@ -40,20 +40,24 @@ export function MapsButtons({ fromLat, fromLng, toLat, toLng }: { fromLat?: numb
 }
 
 /** Détails d'une marchandise : manutention, dimensions, véhicule voulu, arrivée souhaitée, adresses, photos (chargées à la demande). */
-export default function OrderDetails({ order, sb, maps }: { order: Order; sb: SupabaseClient; maps?: boolean }) {
+export default function OrderDetails({ order, sb, maps, autoPhotos }: { order: Order; sb: SupabaseClient; maps?: boolean; autoPhotos?: boolean }) {
   const { t, date } = useI18n();
   const [imgs, setImgs] = useState<string[] | null>(null);
   const [loading, setLoading] = useState(false);
+  const [imgErr, setImgErr] = useState(false);
   const dims = [order.length_cm, order.width_cm, order.height_cm];
   const hasDims = dims.some((d) => d != null);
 
   async function showImg() {
-    setLoading(true);
-    const { data } = await sb.from("flixi_orders").select("goods_img,extra_imgs").eq("id", order.id).maybeSingle();
-    const d = data as { goods_img: string | null; extra_imgs: string[] | null } | null;
-    setImgs([...(d?.goods_img ? [d.goods_img] : []), ...(d?.extra_imgs ?? [])]);
+    setLoading(true); setImgErr(false);
+    const { data, error } = await sb.from("flixi_orders").select("goods_img,extra_imgs").eq("id", order.id).maybeSingle();
     setLoading(false);
+    const d = data as { goods_img: string | null; extra_imgs: string[] | null } | null;
+    if (error || !d) return setImgErr(true);
+    setImgs([...(d.goods_img ? [d.goods_img] : []), ...(Array.isArray(d.extra_imgs) ? d.extra_imgs : [])]);
   }
+  // Page de détail : les photos s'affichent tout de suite, sans devoir cliquer
+  useEffect(() => { if (autoPhotos && order.has_img && !imgs) showImg(); }, [autoPhotos, order.id, order.has_img]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="mt-3 space-y-2 text-sm">
@@ -69,7 +73,7 @@ export default function OrderDetails({ order, sb, maps }: { order: Order; sb: Su
       {maps && <MapsButtons fromLat={order.from_lat} fromLng={order.from_lng} toLat={order.to_lat} toLng={order.to_lng} />}
       {order.has_img && (imgs
         ? <Gallery imgs={imgs} />
-        : <button type="button" onClick={showImg} disabled={loading} className="btn btn-ghost !py-1.5 text-sm">📷 {loading ? "…" : t("Voir les photos de la marchandise")}</button>)}
+        : <button type="button" onClick={showImg} disabled={loading} className="btn btn-ghost !py-1.5 text-sm">📷 {loading ? "…" : imgErr ? t("Photos indisponibles — réessayer") : t("Voir les photos de la marchandise")}</button>)}
     </div>
   );
 }

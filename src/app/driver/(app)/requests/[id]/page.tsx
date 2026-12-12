@@ -173,7 +173,7 @@ export default function RequestDetail() {
         <p className="text-lg font-extrabold">📋 {t("Détails de la course")}</p>
         {(o.from_address || o.to_address) && <p className="text-sm text-slate-600">📍 {o.from_address || "—"} → 🏁 {o.to_address || "—"}</p>}
         {o.description && <p className="text-sm text-slate-700">📝 {o.description}</p>}
-        <OrderDetails order={o} sb={sb} maps />
+        <OrderDetails order={o} sb={sb} maps autoPhotos />
         <p className="rounded-xl bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-500">🔒 {t("Le nom et le téléphone du client restent cachés jusqu'à la confirmation de la course.")}</p>
       </div>
     </div>

@@ -70,7 +70,7 @@ export default function DriverHome() {
   }
 
   if (!orders || !driver) return <Spinner />;
-  const active = orders.filter((o) => ["matched", "in_transit"].includes(o.status));
+  const active = orders.filter((o) => ["matched", "in_transit"].includes(o.status) && !o.driver_done_at);
   const done = orders.filter((o) => o.status === "delivered");
 
   return (

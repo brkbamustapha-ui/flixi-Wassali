@@ -27,7 +27,7 @@ export function TermsGate({ sb, onDone, onLogout }: { sb: SupabaseClient; onDone
       <div className="card w-full max-w-md space-y-4 p-6 sm:p-8">
         <div className="flex justify-center"><Logo size={42} /></div>
         <h1 className="text-center text-xl font-extrabold">{t("Conditions d'utilisation")}</h1>
-        <p className="text-sm text-slate-600">{t("Avant de continuer, lisez et acceptez les conditions : commission de 8 à 12 %, localisation obligatoire, règles d'annulation (3 annulations en 1 semaine = bannissement d'une semaine), responsabilité de la marchandise.")}</p>
+        <p className="text-sm text-slate-600">{t("Avant de continuer, lisez et acceptez les conditions : commission de 5 à 12 %, localisation obligatoire, règles d'annulation (3 annulations en 1 semaine = bannissement d'une semaine), responsabilité de la marchandise.")}</p>
         <Link href="/conditions" target="_blank" className="btn btn-ghost w-full text-sm">📄 {t("Lire les conditions")}</Link>
         <label className="flex items-start gap-2 text-sm font-bold"><input type="checkbox" className="mt-1 h-4 w-4 accent-pink-600" checked={ok} onChange={(e) => setOk(e.target.checked)} /><span>{t("J'ai lu et j'accepte les conditions d'utilisation.")}</span></label>
         {err && <Alert>{err}</Alert>}
@@ -51,7 +51,7 @@ export function LocationGuard({ sb, userId, children }: { sb: SupabaseClient; us
   useEffect(() => {
     let dead = false;
     const load = async () => {
-      const { data } = await sb.from("flixi_orders").select("id").eq("driver_id", userId).in("status", ["matched", "in_transit"]);
+      const { data } = await sb.from("flixi_orders").select("id").eq("driver_id", userId).in("status", ["matched", "in_transit"]).is("driver_done_at", null);
       if (dead) return;
       orders.current = (data ?? []).map((o: { id: string }) => o.id);
       setActive(orders.current.length);

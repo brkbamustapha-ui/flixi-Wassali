@@ -25,7 +25,7 @@ export default function Logbook() {
   if (!rows) return null;
 
   return (
-    <section className="space-y-3">
+    <section id="carnet" className="space-y-3">
       <div>
         <h2 className="text-xl font-extrabold">📒 {t("Carnet de bord")}</h2>
         <p className="text-sm text-slate-500">{t("Toutes vos courses, de l'offre envoyée à la livraison, avec la date de chaque étape.")}</p>
@@ -50,14 +50,14 @@ export default function Logbook() {
               <div key={r.order_id} className="card space-y-2 p-4">
                 <div className="flex items-start justify-between gap-2">
                   <div><p className="text-xs font-extrabold text-brand-pink">{r.ref}</p><p className="font-extrabold">{w(r.from_wilaya)}{r.from_commune ? ` (${r.from_commune})` : ""} → {w(r.to_wilaya)}{r.to_commune ? ` (${r.to_commune})` : ""}</p></div>
-                  {r.mine ? <span className={`badge ${st?.tone ?? ""}`}>{t(st?.label ?? r.order_status)}</span> : lost ? <span className="badge bg-slate-100 text-slate-600">{t("Non retenue")}</span> : <span className="badge bg-violet-100 text-violet-700">{t("Offre en attente")}</span>}
+                  {r.mine ? (r.order_status === "in_transit" && r.driver_done_at ? <span className="badge bg-amber-100 text-amber-800">{t("Livrée — en attente du client")}</span> : <span className={`badge ${st?.tone ?? ""}`}>{t(st?.label ?? r.order_status)}</span>) : lost ? <span className="badge bg-slate-100 text-slate-600">{t("Non retenue")}</span> : <span className="badge bg-violet-100 text-violet-700">{t("Offre en attente")}</span>}
                 </div>
                 <p className="text-sm font-bold">{da(price)}{r.mine && r.commission ? <span className="ms-2 text-xs font-semibold text-slate-500">({t("net {n}", { n: da(price - r.commission) })})</span> : null}</p>
                 <ol className="space-y-1 border-s-2 border-violet-200 ps-3 text-xs">
                   {done.map(([label, d]) => <li key={label} className="flex justify-between gap-2"><span className="font-semibold">{label}</span><span className="text-slate-500" dir="ltr">{dt(d!)}</span></li>)}
                   {lost && <li className="font-semibold text-slate-500">{t("Le client a choisi un autre transporteur.")}</li>}
                 </ol>
-                {r.mine && ["matched", "in_transit"].includes(r.order_status) && <Link href={`/driver/orders/${r.order_id}`} className="btn btn-ghost w-full !py-1.5 text-xs">{t("Ouvrir la course")} →</Link>}
+                {r.mine && ["matched", "in_transit"].includes(r.order_status) && !r.driver_done_at && <Link href={`/driver/orders/${r.order_id}`} className="btn btn-ghost w-full !py-1.5 text-xs">{t("Ouvrir la course")} →</Link>}
               </div>
             );
           })}

@@ -52,7 +52,7 @@ export default function Conditions() {
           <section><h2 className={H}>{t("Article 4 : Tarifs, commission et paiement")}</h2>
             <ul className="list-disc space-y-1 ps-5">
               <li><b>{t("Prix libre :")}</b> {t("le prix d'une course est libre et sans limite minimale (y compris pour de petits colis transportés en moto). Il est convenu entre le Client et le Transporteur : la commande n'est conclue que lorsque les deux parties ont accepté le même prix.")}</li>
-              <li><b>{t("Commission :")}</b> {t("l'Éditeur perçoit une commission en pourcentage du prix de la course : 12 % en dessous de 5 000 DA, 10 % de 5 000 à 8 000 DA, 8 % au-dessus de 8 000 DA.")}</li>
+              <li><b>{t("Commission :")}</b> {t("l'Éditeur perçoit une commission en pourcentage du prix de la course : 12 % en dessous de 5 000 DA, 10 % de 5 000 à 8 000 DA, 8 % de 8 000 à 50 000 DA et 5 % à partir de 50 000 DA.")}</li>
               <li>{t("La commission est à la charge du Transporteur : son prix d'enchère doit l'inclure et l'application lui indique, avant l'envoi de l'enchère, ce qu'il touchera et ce que représente la commission. Le Client ne paie que le prix convenu.")}</li>
               <li><b>{t("Modes de paiement :")}</b> {t("le prix de la course est réglé en espèces directement auprès du Transporteur. Le Transporteur reverse ses commissions à l'Éditeur chaque samedi, au bureau, par Edahabia, CIB, Visa ou Mastercard.")}</li>
             </ul></section>

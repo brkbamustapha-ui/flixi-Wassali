@@ -77,6 +77,8 @@ export default function DriverOrder() {
     else if (!(await pingNow(sb))) return setErr(t("Position introuvable : activez la localisation de votre appareil puis réessayez."));
     const { error } = await sb.rpc(fn, { p_order: id });
     if (error) setErr(t(error.message));
+    // Livraison confirmée : la course quitte la liste des trajets et passe dans le carnet de bord
+    if (!error && fn === "flixi_confirm_done") { router.push("/driver/trips#carnet"); return; }
     load();
   }
 

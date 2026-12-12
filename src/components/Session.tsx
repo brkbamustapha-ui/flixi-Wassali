@@ -11,6 +11,7 @@ import { useI18n } from "@/lib/i18n";
 import LangSwitch from "./LangSwitch";
 import ThemeSwitch from "./ThemeSwitch";
 import InstallApp from "./InstallApp";
+import PushSetup from "./PushSetup";
 import EventsHost from "./EventsHost";
 import NotifBell from "./NotifBell";
 import { TermsGate, LocationGuard, BanScreen, TERMS_VERSION } from "./DriverGate";
@@ -119,7 +120,7 @@ export function AppGuard({ role, nav, children }: { role: "client" | "driver"; n
         {profile.status === "suspended" && (
           <div className="bg-rose-600 px-4 py-2 text-center text-sm font-bold text-white">{t("Votre compte est suspendu. Contactez le support Flixi Wassali.")}</div>
         )}
-        <main className="mx-auto max-w-6xl px-4 py-6">{children}</main>
+        <main className="mx-auto max-w-6xl px-4 py-6"><PushSetup sb={sb} role={role} />{children}</main>
         <EventsHost sb={sb} role={role} />
         <nav className="fixed inset-x-0 bottom-0 z-30 grid border-t border-violet-100 bg-white/95 backdrop-blur md:hidden" style={{ gridTemplateColumns: `repeat(${nav.length}, 1fr)` }}>
           {nav.map((n) => {

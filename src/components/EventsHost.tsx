@@ -43,6 +43,8 @@ export default function EventsHost({ sb, role }: { sb: SupabaseClient; role: "cl
     window.dispatchEvent(new Event("flixi:refresh"));
     setToasts((q) => [...q, ...list.map((n) => ({ id: n.id, text: text(n), href: href(n) }))].slice(-4));
     beep();
+    // Application Android (APK) : notification système native, même quand l'écran est en arrière-plan
+    try { const b = (window as unknown as { FlixiApp?: { notify?: (t: string, b: string, u: string) => void } }).FlixiApp; if (b?.notify) list.forEach((n) => b.notify!("Flixi Wassali", text(n), href(n) ?? "/")); } catch { /* ignoré */ }
     list.forEach((n) => setTimeout(() => setToasts((q) => q.filter((x) => x.id !== n.id)), 9000));
   }, [sb, text, href]);
 

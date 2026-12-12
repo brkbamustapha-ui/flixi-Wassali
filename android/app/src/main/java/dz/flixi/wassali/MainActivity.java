@@ -2,6 +2,12 @@ package dz.flixi.wassali;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.graphics.drawable.Icon;
+import android.webkit.JavascriptInterface;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -28,7 +34,9 @@ import android.widget.FrameLayout;
 public class MainActivity extends Activity {
     private static final String HOME = "https://flixi-tawsil.vercel.app/";
     private static final String HOST = "flixi-tawsil.vercel.app";
-    private static final int REQ_LOCATION = 11, REQ_FILE = 12;
+    private static final int REQ_LOCATION = 11, REQ_FILE = 12, REQ_NOTIF = 13;
+    private static final String CHANNEL = "flixi_notifs";
+    private int notifId = 100;
 
     private WebView web;
     private ValueCallback<Uri[]> fileCallback;
@@ -122,11 +130,46 @@ public class MainActivity extends Activity {
             }
         });
 
+        web.addJavascriptInterface(new Bridge(), "FlixiApp");
+        if (Build.VERSION.SDK_INT >= 26) {
+            NotificationChannel ch = new NotificationChannel(CHANNEL, "Notifications Flixi Wassali", NotificationManager.IMPORTANCE_HIGH);
+            ((NotificationManager) getSystemService(NOTIFICATION_SERVICE)).createNotificationChannel(ch);
+        }
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, REQ_NOTIF);
+        }
+
         if (state != null) web.restoreState(state);
         else {
             Uri data = getIntent() != null ? getIntent().getData() : null;
             web.loadUrl(data != null && HOST.equals(data.getHost()) ? data.toString() : HOME);
         }
+    }
+
+    /** Pont JavaScript : la page web demande une vraie notification Android. */
+    private class Bridge {
+        @JavascriptInterface
+        public void notify(String title, String body, String url) {
+            try {
+                if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) return;
+                String path = url == null || !url.startsWith("/") ? "/" : url;
+                Intent open = new Intent(MainActivity.this, MainActivity.class);
+                open.setData(Uri.parse("https://" + HOST + path));
+                open.addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                PendingIntent pi = PendingIntent.getActivity(MainActivity.this, notifId, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+                Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(MainActivity.this, CHANNEL) : new Notification.Builder(MainActivity.this);
+                b.setSmallIcon(Icon.createWithResource(MainActivity.this, R.mipmap.ic_launcher)).setContentTitle(title).setContentText(body)
+                    .setStyle(new Notification.BigTextStyle().bigText(body)).setAutoCancel(true).setContentIntent(pi);
+                if (Build.VERSION.SDK_INT < 26) b.setPriority(Notification.PRIORITY_HIGH).setDefaults(Notification.DEFAULT_ALL);
+                ((NotificationManager) getSystemService(NOTIFICATION_SERVICE)).notify(notifId++, b.build());
+            } catch (Throwable ignored) { }
+        }
+    }
+
+    @Override protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        Uri d = intent != null ? intent.getData() : null;
+        if (d != null && HOST.equals(d.getHost()) && web != null) web.loadUrl(d.toString());
     }
 
     /** true = on gère nous-mêmes (autre application) ; false = la page se charge dans l'app. */
@@ -156,7 +199,7 @@ public class MainActivity extends Activity {
 
     @Override protected void onSaveInstanceState(Bundle out) { super.onSaveInstanceState(out); if (web != null) web.saveState(out); }
     @Override public void onBackPressed() { if (web != null && web.canGoBack()) web.goBack(); else super.onBackPressed(); }
-    @Override protected void onPause() { super.onPause(); if (web != null) web.onPause(); CookieManager.getInstance().flush(); }
+    @Override protected void onPause() { super.onPause(); CookieManager.getInstance().flush(); } // la page reste active en arrière-plan : les notifications continuent d'arriver
     @Override protected void onResume() { super.onResume(); if (web != null) web.onResume(); }
     @Override protected void onDestroy() { if (web != null) { ((ViewGroup) web.getParent()).removeView(web); web.destroy(); } super.onDestroy(); }
 }
