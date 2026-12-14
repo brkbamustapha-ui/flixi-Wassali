@@ -1158,4 +1158,5 @@ export const DICT: Record<string, [string, string, string]> = {
   "Activez les notifications pour être prévenu des nouvelles demandes, offres et rappels, même quand l'application est fermée.": ["Turn on notifications to be alerted of new requests, offers and reminders, even when the app is closed.", "فعّلوا الإشعارات لتصلكم الطلبات والعروض والتذكيرات الجديدة حتى والتطبيق مغلق.", "فعّلو الإشعارات باش يوصلكم الجديد من الطلبات والعروض والتذكيرات حتى كي يكون التطبيق مسكّر."],
   "Activer": ["Enable", "تفعيل", "فعّل"],
   "Plus tard": ["Later", "لاحقا", "من بعد"],
+  "Nouvelle version disponible — toucher pour actualiser": ["New version available — tap to refresh", "إصدار جديد متاح — المس للتحديث", "نسخة جديدة موجودة — اضغط باش تحدّث"],
 };

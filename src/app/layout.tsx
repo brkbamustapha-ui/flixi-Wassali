@@ -4,6 +4,7 @@ import { Cairo, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Splash from "@/components/Splash";
 import FormGuard from "@/components/FormGuard";
+import UpdateWatcher from "@/components/UpdateWatcher";
 import { introBootScript } from "@/lib/intro";
 import { themeBootScript } from "@/lib/theme";
 import { I18nProvider } from "@/lib/i18n";
@@ -43,6 +44,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <I18nProvider initial={lang}>
           <Splash />
           <FormGuard />
+          <UpdateWatcher />
           {children}
         </I18nProvider>
       </body>
