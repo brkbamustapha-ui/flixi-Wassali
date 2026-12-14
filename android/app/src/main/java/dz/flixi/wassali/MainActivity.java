@@ -146,8 +146,20 @@ public class MainActivity extends Activity {
         }
     }
 
-    /** Pont JavaScript : la page web demande une vraie notification Android. */
+    /** Pont JavaScript : la page web demande une vraie notification Android, ou l'ouverture de la connexion Google dans le navigateur. */
     private class Bridge {
+        /** Google interdit la connexion dans une vue web intégrée : on ouvre le navigateur du téléphone (adresses de connexion uniquement). */
+        @JavascriptInterface
+        public void openExternal(String url) {
+            try {
+                final Uri u = Uri.parse(url);
+                String h = u.getHost();
+                if (!"https".equals(u.getScheme()) || h == null) return;
+                if (!(h.endsWith(".supabase.co") || h.equals("accounts.google.com"))) return;
+                runOnUiThread(() -> { try { startActivity(new Intent(Intent.ACTION_VIEW, u).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (Exception ignored) { } });
+            } catch (Throwable ignored) { }
+        }
+
         @JavascriptInterface
         public void notify(String title, String body, String url) {
             try {
