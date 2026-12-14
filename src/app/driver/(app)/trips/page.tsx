@@ -78,7 +78,7 @@ export default function Trips() {
   const [renewing, setRenewing] = useState<string | null>(null);
   const [rDate, setRDate] = useState("");
   const [rTime, setRTime] = useState("08:00");
-  const [vehicle, setVehicle] = useState(driver?.vehicle_type ?? VEHICLE_TYPES[1]);
+  const vehicle = driver?.vehicle_type ?? VEHICLE_TYPES[1]; // verrouillé : toujours le véhicule du dossier
   const today = new Date().toISOString().slice(0, 10);
   const preview = auctionPreview(dDate, dTime);
 
@@ -139,7 +139,7 @@ export default function Trips() {
     setErr(""); setEdit(x);
     setFromW(x.from_wilaya); setToW(x.to_wilaya); setFromCom(x.from_commune ?? ""); setToCom(x.to_commune ?? "");
     setFromPt(x.from_lat != null && x.from_lng != null ? { lat: x.from_lat, lng: x.from_lng } : null);
-    setEnroute(!!x.allow_enroute); setVehicle(x.vehicle_type ?? driver?.vehicle_type ?? VEHICLE_TYPES[1]); setDDate(x.depart_date); setDTime(x.depart_time.slice(0, 5));
+    setEnroute(!!x.allow_enroute); setDDate(x.depart_date); setDTime(x.depart_time.slice(0, 5));
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
   async function renew(x: Trip) {
@@ -204,7 +204,9 @@ export default function Trips() {
             <Field label={t("Adresse d'arrivée")}><input name="to_address" defaultValue={edit?.to_address ?? ""} className="input" placeholder={t("Rue, repère…")} /></Field>
           </div>
         </div>
-        <Field label={"🚚 " + t("Moyen de transport")} hint={t("Le véhicule avec lequel vous faites ce trajet : les clients et les demandes compatibles sont filtrés selon ce choix.")}><select className="select" value={vehicle} onChange={(e) => setVehicle(e.target.value)}>{[...new Set([driver?.vehicle_type ?? "", ...VEHICLE_TYPES])].filter(Boolean).map((v) => <option key={v} value={v}>{t(v)}</option>)}</select></Field>
+        <Field label={"🚚 " + t("Moyen de transport")} hint={t("C'est le véhicule enregistré dans votre dossier : il ne peut pas être changé ici. Pour le modifier, faites une demande dans Compte (validée par l'administration).")}>
+          <div className="input flex items-center gap-2 bg-slate-50 font-bold">🔒 {t(driver?.vehicle_type ?? "—")}</div>
+        </Field>
         <label className="flex items-start gap-2 rounded-xl bg-emerald-50 p-3 text-sm font-bold"><input type="checkbox" className="mt-1 h-4 w-4 accent-pink-600" checked={enroute} onChange={(e) => setEnroute(e.target.checked)} /><span>🛣 {t("Je peux charger en route (place restante dans le véhicule)")}<span className="block text-xs font-semibold text-slate-600">{t("Les clients choisiront leur départ et leur arrivée parmi les wilayas situées entre vos deux points, dans la même annonce.")}</span></span></label>
         <div className="grid grid-cols-2 gap-3">
           <Field name="dDate" label={t("Jour de départ")}><input type="date" min={today} required value={dDate} onChange={(e) => setDDate(e.target.value)} className="input" dir="ltr" /></Field>

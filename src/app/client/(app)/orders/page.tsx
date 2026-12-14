@@ -66,6 +66,7 @@ export default function ClientOrders() {
                   </div>
                   <span className={`badge ${st.tone}`}>{t(st.label)}</span>
                 </div>
+                {o.depart_date && <p className="mt-1 text-xs font-bold text-orange-700">📅 {t("Chargement : {d} à {h}", { d: date(o.depart_date), h: (o.depart_time ?? "").slice(0, 5) })}</p>}
                 <p className="mt-3 text-lg font-extrabold">{w(o.from_wilaya)} <span className="grad-text rtl:rotate-180 inline-block">→</span> {w(o.to_wilaya)}</p>
                 <div className="mt-3 flex items-center justify-between text-sm">
                   <span className="font-bold">{o.final_price ? t("Prix convenu : {p}", { p: da(o.final_price) }) : t("Votre prix : {p}", { p: da(o.client_price) })}</span>

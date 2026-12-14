@@ -7,7 +7,8 @@ export const commissionRate = (price: number) => (price < 5000 ? 0.12 : price <=
 export const commissionFor = (price: number) => Math.round(price * commissionRate(price));
 
 export const da = (n: number | null | undefined) =>
-  `${Number(n ?? 0).toLocaleString("fr-FR").replace(/ | /g, " ")} DA`;
+  // espace insécable (U+00A0) : en arabe / darija « 13 000 » reste un seul nombre lisible dans le bon sens
+  `${Number(n ?? 0).toLocaleString("fr-FR").replace(/[\u202f\u00a0 ]/g, "\u00a0")}\u00a0DA`;
 
 export const dateFr = (d?: string | null) =>
   d ? new Date(d).toLocaleDateString("fr-DZ", { day: "2-digit", month: "short", year: "numeric" }) : "-";

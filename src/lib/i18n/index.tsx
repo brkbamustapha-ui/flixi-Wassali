@@ -19,7 +19,9 @@ type Ctx = {
 
 const I18nCtx = createContext<Ctx | null>(null);
 
-const fill = (s: string, vars?: Vars) => (vars ? s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? `{${k}}`)) : s);
+// « 10 000 » : l'espace entre les milliers devient insécable pour que le nombre reste un seul bloc lisible en arabe / darija
+const thousands = (s: string) => s.replace(/(\d)[ \u202f](\d{3})(?=\D|$)/g, "$1\u00a0$2").replace(/(\d)[ \u202f](\d{3})(?=\D|$)/g, "$1\u00a0$2");
+const fill = (s: string, vars?: Vars) => thousands(vars ? s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? `{${k}}`)) : s);
 
 export function I18nProvider({ initial, children }: { initial: Lang; children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(initial ?? DEFAULT_LANG);

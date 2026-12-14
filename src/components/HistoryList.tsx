@@ -11,7 +11,7 @@ type H = {
   id: string; ref: string; role: "client" | "driver"; status: string; goods_type: string; description: string | null; weight_kg: number | null;
   length_cm: number | null; width_cm: number | null; height_cm: number | null; handlers_count: number; floor_no: number | null; driver_brings_handlers: boolean; vehicle_wanted: string | null;
   from_wilaya: string; from_commune: string | null; from_address: string | null; to_wilaya: string; to_commune: string | null; to_address: string | null;
-  price: number; commission: number | null; created_at: string; delivered_at: string | null; my_rating: number | null; their_rating: number | null;
+  price: number; depart_date?: string | null; depart_time?: string | null; commission: number | null; created_at: string; delivered_at: string | null; my_rating: number | null; their_rating: number | null;
 };
 
 /** Historique des courses terminées : tout est conservé SAUF l'identité (nom, prénom, téléphone) des deux côtés. */
@@ -38,6 +38,7 @@ export default function HistoryList({ role }: { role: "client" | "driver" }) {
                   <span className={`badge ${st?.tone ?? ""}`}>{t(st?.label ?? r.status)}</span>
                 </div>
                 <p className="text-lg font-extrabold">{w(r.from_wilaya)}{r.from_commune ? ` (${r.from_commune})` : ""} <span className="grad-text inline-block rtl:rotate-180">→</span> {w(r.to_wilaya)}{r.to_commune ? ` (${r.to_commune})` : ""}</p>
+                {r.depart_date && <p className="text-xs font-bold text-orange-700">📅 {t("Chargement : {d} à {h}", { d: date(r.depart_date), h: (r.depart_time ?? "").slice(0, 5) })}</p>}
                 {(r.from_address || r.to_address) && <p className="text-xs text-slate-500">{r.from_address || "—"} → {r.to_address || "—"}</p>}
                 {r.description && <p className="text-sm text-slate-600">{r.description}</p>}
                 <div className="flex flex-wrap gap-2 text-xs">

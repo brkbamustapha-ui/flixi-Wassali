@@ -28,7 +28,7 @@ export default function RequestCard({ o, count = 0, mine, msgs = 0 }: { o: Order
         <Chip icon="📦">{vol ?? t("Volume non précisé")}</Chip>
         <Chip icon="⚖️">{o.weight_kg ? `${o.weight_kg} kg` : t("Poids non précisé")}</Chip>
         {o.has_img && <Chip icon="📷">{t("Photos")}</Chip>}
-        <Chip icon="🗓">{o.depart_date ? t("{d} à {h}", { d: date(o.depart_date), h: (o.depart_time ?? "").slice(0, 5) }) : "—"}</Chip>
+        <Chip icon="📅">{o.depart_date ? t("Chargement : {d} à {h}", { d: date(o.depart_date), h: (o.depart_time ?? "").slice(0, 5) }) : "—"}</Chip>
       </div>
       <div className="flex items-end justify-between gap-2 border-t border-violet-50 pt-3">
         <div><p className="text-xs font-bold text-slate-500">{t("Prix du client")}</p><p className="text-2xl font-extrabold" dir="ltr">{da(o.client_price)}</p></div>

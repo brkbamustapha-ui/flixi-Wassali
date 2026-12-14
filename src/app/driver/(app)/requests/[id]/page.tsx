@@ -108,7 +108,7 @@ export default function RequestDetail() {
           <Tile icon="🚚" label={t("Véhicule")} value={o.vehicle_wanted ? t(o.vehicle_wanted) : t("Tout véhicule")} />
           <Tile icon="📦" label={t("Volume")} value={vol ?? t("Non précisé")} />
           <Tile icon="⚖️" label={t("Poids")} value={o.weight_kg ? `${o.weight_kg} kg` : t("Non précisé")} />
-          <Tile icon="🗓" label={t("Départ")} value={o.depart_date ? t("{d} à {h}", { d: date(o.depart_date), h: (o.depart_time ?? "").slice(0, 5) }) : "—"} />
+          <Tile icon="📅" label={t("Chargement")} value={o.depart_date ? t("{d} à {h}", { d: date(o.depart_date), h: (o.depart_time ?? "").slice(0, 5) }) : "—"} />
         </div>
         <div className="rounded-2xl bg-gradient-to-br from-orange-50 via-pink-50 to-violet-50 p-4 text-center">
           <p className="text-sm font-bold text-slate-600">{t("Prix proposé par le client")}</p>

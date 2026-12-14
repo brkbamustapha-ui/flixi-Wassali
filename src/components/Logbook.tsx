@@ -8,7 +8,7 @@ import { useAutoRefresh } from "@/lib/useAutoRefresh";
 
 type Row = {
   order_id: string; ref: string; goods_type: string; from_wilaya: string; from_commune: string | null; to_wilaya: string; to_commune: string | null;
-  client_price: number; final_price: number | null; commission: number | null; bid_price: number | null; bid_status: string | null; bid_at: string | null;
+  client_price: number; depart_date?: string | null; depart_time?: string | null; final_price: number | null; commission: number | null; bid_price: number | null; bid_status: string | null; bid_at: string | null;
   order_status: string; mine: boolean; matched_at: string | null; transit_at: string | null; driver_done_at: string | null; client_done_at: string | null;
   delivered_at: string | null; cancel_at: string | null; cancel_by: string | null; sort: string;
 };
@@ -16,7 +16,7 @@ type Row = {
 /** Carnet de bord du transporteur : chaque course (offre envoyée, confirmée, en route, livrée, annulée…) avec ses étapes datées. */
 export default function Logbook() {
   const { sb } = useSession();
-  const { t, w } = useI18n();
+  const { t, w, date } = useI18n();
   const [rows, setRows] = useState<Row[] | null>(null);
   const load = useCallback(() => { sb.rpc("flixi_driver_logbook").then(({ data }) => setRows((data as Row[]) ?? [])); }, [sb]);
   useEffect(() => { load(); }, [load]);
@@ -52,6 +52,7 @@ export default function Logbook() {
                   <div><p className="text-xs font-extrabold text-brand-pink">{r.ref}</p><p className="font-extrabold">{w(r.from_wilaya)}{r.from_commune ? ` (${r.from_commune})` : ""} → {w(r.to_wilaya)}{r.to_commune ? ` (${r.to_commune})` : ""}</p></div>
                   {r.mine ? (r.order_status === "in_transit" && r.driver_done_at ? <span className="badge bg-amber-100 text-amber-800">{t("Livrée — en attente du client")}</span> : <span className={`badge ${st?.tone ?? ""}`}>{t(st?.label ?? r.order_status)}</span>) : lost ? <span className="badge bg-slate-100 text-slate-600">{t("Non retenue")}</span> : <span className="badge bg-violet-100 text-violet-700">{t("Offre en attente")}</span>}
                 </div>
+                {r.depart_date && <p className="text-xs font-bold text-orange-700">📅 {t("Chargement : {d} à {h}", { d: date(r.depart_date), h: (r.depart_time ?? "").slice(0, 5) })}</p>}
                 <p className="text-sm font-bold">{da(price)}{r.mine && r.commission ? <span className="ms-2 text-xs font-semibold text-slate-500">({t("net {n}", { n: da(price - r.commission) })})</span> : null}</p>
                 <ol className="space-y-1 border-s-2 border-violet-200 ps-3 text-xs">
                   {done.map(([label, d]) => <li key={label} className="flex justify-between gap-2"><span className="font-semibold">{label}</span><span className="text-slate-500" dir="ltr">{dt(d!)}</span></li>)}

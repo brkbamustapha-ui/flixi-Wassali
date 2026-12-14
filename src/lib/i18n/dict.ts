@@ -1159,4 +1159,7 @@ export const DICT: Record<string, [string, string, string]> = {
   "Activer": ["Enable", "تفعيل", "فعّل"],
   "Plus tard": ["Later", "لاحقا", "من بعد"],
   "Nouvelle version disponible — toucher pour actualiser": ["New version available — tap to refresh", "إصدار جديد متاح — المس للتحديث", "نسخة جديدة موجودة — اضغط باش تحدّث"],
+  "Chargement : {d} à {h}": ["Loading: {d} at {h}", "التحميل: {d} على الساعة {h}", "التحميل: {d} على {h}"],
+  "Chargement": ["Loading", "التحميل", "التحميل"],
+  "C'est le véhicule enregistré dans votre dossier : il ne peut pas être changé ici. Pour le modifier, faites une demande dans Compte (validée par l'administration).": ["This is the vehicle registered in your file: it cannot be changed here. To change it, make a request in Account (approved by the administration).", "هذه المركبة المسجلة في ملفكم: لا يمكن تغييرها هنا. لتغييرها قدّموا طلبا في «الحساب» (تصادق عليه الإدارة).", "هذي هي الكاميو المسجلة في الدوسي تاعك: ما تقدرش تبدلها هنا. باش تبدلها دير طلب في «الحساب» (تصادق عليه الإدارة)."],
 };
